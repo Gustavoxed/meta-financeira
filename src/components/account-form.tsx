@@ -15,8 +15,7 @@ import {
 const TEXTS = {
   "sign-in": {
     title: "Entrar",
-    intro:
-      "Acesse suas metas em qualquer aparelho. O que você já cadastrou neste navegador vai junto.",
+    intro: "Acesse suas metas em qualquer aparelho.",
     submit: "Entrar",
     submitting: "Entrando…",
     question: "Ainda não tem conta?",
@@ -24,8 +23,7 @@ const TEXTS = {
   },
   "sign-up": {
     title: "Criar conta",
-    intro:
-      "Guarde suas metas e abra em qualquer aparelho. O que você já cadastrou neste navegador vai junto.",
+    intro: "Crie suas metas e abra em qualquer aparelho.",
     submit: "Criar conta",
     submitting: "Criando…",
     question: "Já tem conta?",
@@ -98,7 +96,12 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
       <h1 className="font-display text-3xl font-bold tracking-tight">
         {texts.title}
       </h1>
-      <p className="mt-2 text-muted">{texts.intro}</p>
+      <p className="mt-2 text-muted">
+        {texts.intro}
+        {account.status === "guest" &&
+          account.hasSession &&
+          " O que você já cadastrou neste navegador vai junto."}
+      </p>
       <form
         noValidate
         method="post"

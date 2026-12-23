@@ -8,11 +8,11 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 
 ## O que dá para fazer
 
-- **Cadastrar metas** com valor objetivo e data limite, sem precisar criar conta.
+- **Cadastrar metas** com valor objetivo e data limite.
 - **Ver quanto guardar por mês.** O valor é refeito a cada movimentação.
 - **Registrar aportes e retiradas**, com histórico, data e horário.
 - **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.
-- **Criar uma conta** para abrir as metas em qualquer aparelho.
+- **Criar uma conta** com e-mail e senha para abrir as metas em qualquer aparelho.
 - **Medir a divulgação.** O site guarda os parâmetros UTM do link e mostra quantas visitas viraram meta cadastrada.
 
 ## Tecnologias
@@ -72,9 +72,10 @@ O GitHub executa as três a cada proposta de mudança.
 - O banco também recusa uma retirada maior que o saldo, mesmo em pedidos simultâneos.
 - Nenhuma chave secreta é usada no projeto nem guardada no repositório.
 
-### Conta só depois da primeira meta
+### Contas
 
-- Exigir cadastro logo na entrada afastaria quem só quer experimentar. Por isso, o site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
+- Os botões da página inicial levam ao cadastro, para as metas já nascerem guardadas em uma conta.
+- Quem abre `/metas` direto também pode cadastrar uma meta sem conta. O site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
 - Quem entra em uma conta existente leva junto as metas cadastradas no navegador.
 
 ### Visitas e campanhas

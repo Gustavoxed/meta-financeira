@@ -1,10 +1,7 @@
-import Link from "next/link";
 import { ConversionSummary } from "@/components/conversion-summary";
 import { ExamplePanel } from "@/components/example-panel";
+import { StartLink } from "@/components/start-link";
 import { VisitTracker } from "@/components/visit-tracker";
-
-const CTA =
-  "btn inline-block rounded-md bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark";
 
 export default function Home() {
   return (
@@ -21,10 +18,8 @@ export default function Home() {
             Diga quanto quer juntar e até quando. A gente faz a conta e refaz a
             cada aporte.
           </p>
-          <Link href="/metas" className={`mt-8 ${CTA}`}>
-            Criar minha meta
-          </Link>
-          <p className="mt-3 text-sm text-on-ink">Grátis. Comece sem criar conta.</p>
+          <StartLink>Criar minha meta</StartLink>
+          <p className="mt-3 text-sm text-on-ink">Grátis. Basta um e-mail e uma senha.</p>
         </div>
       </div>
 
@@ -40,9 +35,7 @@ export default function Home() {
           Registre o que guardou e o que precisou retirar. O valor mensal muda
           na hora, para você sempre saber o próximo passo.
         </p>
-        <Link href="/metas" className={`mt-8 ${CTA}`}>
-          Começar agora
-        </Link>
+        <StartLink>Começar agora</StartLink>
       </section>
 
       <ConversionSummary />
