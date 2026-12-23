@@ -1,3 +1,4 @@
+import type { CampaignTotals, ConversionTotals } from "./conversion.ts";
 import { getSupabase } from "./supabase.ts";
 import { nextVisit, parseUtm, type Visit } from "./utm.ts";
 
@@ -49,9 +50,14 @@ export function registerVisit(search: string): Promise<void> {
   return pendingVisit;
 }
 
+/** Espera o registro em andamento, para a contagem incluir a visita atual. */
+async function waitForVisit(): Promise<void> {
+  await pendingVisit?.catch(() => undefined);
+}
+
 /** Id da visita que trouxe a pessoa, se houver. */
 export async function currentVisitId(): Promise<string | null> {
-  await pendingVisit?.catch(() => undefined);
+  await waitForVisit();
   return readVisit()?.id ?? null;
 }
 
@@ -59,4 +65,20 @@ export async function currentVisitId(): Promise<string | null> {
 export function markVisitConverted(): void {
   const visit = readVisit();
   if (visit) saveVisit({ ...visit, converted: true });
+}
+
+/** Total de visitas e de visitas que viraram meta. */
+export async function getVisitTotals(): Promise<ConversionTotals> {
+  await waitForVisit();
+  const { data, error } = await getSupabase().rpc("visit_totals").single();
+  if (error) throw error;
+  return data as ConversionTotals;
+}
+
+/** Totais por origem, da que tem mais visitas para a que tem menos. */
+export async function getCampaignTotals(): Promise<CampaignTotals[]> {
+  await waitForVisit();
+  const { data, error } = await getSupabase().rpc("campaign_totals");
+  if (error) throw error;
+  return data as CampaignTotals[];
 }
