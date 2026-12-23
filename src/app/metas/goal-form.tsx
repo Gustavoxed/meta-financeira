@@ -2,11 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import { Field } from "@/components/field";
+import { useAccount } from "@/lib/account";
 import { today } from "@/lib/dates";
 import { validateGoal, type GoalErrors, type GoalFields } from "@/lib/goal-form";
 import { createGoal } from "@/lib/goals";
 
 export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
+  const account = useAccount();
   const [errors, setErrors] = useState<GoalErrors>({});
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -90,9 +92,12 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
       <p role="alert" className="text-sm text-danger empty:hidden">
         {failed && "Não foi possível salvar a meta. Tente de novo."}
       </p>
-      <p className="text-sm text-muted">
-        Não precisa de cadastro. Suas metas ficam ligadas a este navegador.
-      </p>
+      {account.status === "guest" && (
+        <p className="text-sm text-muted">
+          Não precisa de conta para começar. Sem ela, suas metas ficam só neste
+          navegador.
+        </p>
+      )}
     </form>
   );
 }

@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import Link from "next/link";
+import { AccountInvite } from "@/components/account-invite";
 import { AnimatedMoney } from "@/components/animated-money";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { DepositsChart } from "@/components/deposits-chart";
@@ -43,9 +45,14 @@ export function GoalDashboard({ id }: { id: string }) {
           Meta não encontrada
         </h1>
         <p className="mt-3 max-w-xl text-muted">
-          Ela pode ter sido criada em outro navegador. As metas só aparecem no
-          navegador em que foram cadastradas.
+          Ela pode estar em outra conta ou ter sido criada em outro navegador.
         </p>
+        <Link
+          href="/entrar"
+          className="mt-4 inline-block font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+        >
+          Entrar na minha conta
+        </Link>
       </div>
     );
   }
@@ -68,6 +75,7 @@ export function GoalDashboard({ id }: { id: string }) {
         />
         <Figure label="Objetivo" cents={goal.targetCents} />
       </dl>
+      <AccountInvite />
       {goal.transactions.length > 0 && (
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           <EvolutionChart

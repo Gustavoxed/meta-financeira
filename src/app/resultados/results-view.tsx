@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { LoadError } from "@/components/load-error";
 import {
   conversionPercent,
@@ -37,6 +38,23 @@ export function ResultsView() {
   }
 
   const [totals, campaigns] = state.data;
+  if (!campaigns) {
+    return (
+      <div className="mt-8 max-w-xl">
+        <p className="font-semibold">Área restrita ao admin</p>
+        <p className="mt-1 text-muted">
+          Entre com uma conta de admin para ver os resultados por campanha.
+        </p>
+        <Link
+          href="/entrar"
+          className="btn mt-5 inline-block rounded-md bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-dark"
+        >
+          Entrar
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <>
       <Totals totals={totals} />

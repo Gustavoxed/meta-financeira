@@ -23,7 +23,14 @@ https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&
 - A visita é marcada como convertida pelo banco, no momento em que a meta é salva.
 - Nenhum dado pessoal é guardado na visita.
 
-A página inicial mostra quantas visitas viraram meta, e [/resultados](https://meta-financeira-bice.vercel.app/resultados) detalha por campanha. As visitas individuais não podem ser lidas pelo site: o banco só entrega os totais.
+A página inicial mostra quantas visitas viraram meta. O detalhe por campanha fica em `/resultados`, só para contas de admin. As visitas individuais não podem ser lidas pelo site: o banco só entrega os totais.
+
+## Contas
+
+- A primeira meta não exige conta. O site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
+- Quem entra em uma conta existente leva junto as metas cadastradas no navegador.
+- Só o banco define quem é admin, e é ele que recusa os resultados por campanha para as outras contas.
+- No Supabase, em Authentication, deixe ligada a opção "Allow anonymous sign-ins" e desligada a "Confirm email".
 
 ## Como rodar
 
