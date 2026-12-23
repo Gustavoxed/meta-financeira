@@ -22,7 +22,9 @@ function planSummary(goal: Goal): string {
     case "overdue":
       return `Prazo vencido, faltam ${formatMoney(plan.remainingCents)}`;
     case "last-month":
-      return `Último mês, faltam ${formatMoney(plan.remainingCents)}`;
+      return plan.days === 1
+        ? `Último dia, faltam ${formatMoney(plan.remainingCents)}`
+        : `${formatMoney(plan.dailyCents)} por dia`;
     case "active":
       return `${formatMoney(plan.monthlyCents)} por mês`;
   }

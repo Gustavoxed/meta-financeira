@@ -79,6 +79,7 @@ export function GoalDashboard({ id }: { id: string }) {
         <GoalSimulator
           goal={goal}
           remainingCents={plan.remainingCents}
+          initialPeriod={plan.status === "last-month" ? "day" : "month"}
           onSaved={refresh}
         />
       )}

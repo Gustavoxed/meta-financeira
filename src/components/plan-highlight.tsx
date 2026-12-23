@@ -15,6 +15,7 @@ type PlanHighlightProps = { plan: Plan; pace: Pace | null; goal: GoalSummary };
 
 export function PlanHighlight({ plan, pace, goal }: PlanHighlightProps) {
   const { label, value, detail } = describePlan(plan, goal);
+  const others = otherPeriods(plan);
   return (
     <section
       aria-label="Seu plano"
@@ -26,6 +27,19 @@ export function PlanHighlight({ plan, pace, goal }: PlanHighlightProps) {
           {typeof value === "number" ? <AnimatedMoney cents={value} /> : value}
         </p>
         <p className="mt-3 max-w-xl text-on-brand">{detail}</p>
+        {others.length > 0 && (
+          <div className="mt-5">
+            <p className="text-sm text-on-brand">Se preferir, guarde</p>
+            <ul className="mt-1 flex flex-wrap gap-x-8 gap-y-2">
+              {others.map(({ cents, period }) => (
+                <li key={period} className="tabular-nums">
+                  <span className="text-xl font-semibold">{formatMoney(cents)}</span>{" "}
+                  <span className="text-on-brand">{period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {pace && <PaceNotice pace={pace} />}
       </div>
       <Progress goal={goal} />
@@ -73,6 +87,17 @@ function Progress({ goal }: { goal: GoalSummary }) {
   );
 }
 
+/** Os outros ritmos que levam ao mesmo resultado no prazo. */
+function otherPeriods(plan: Plan): { cents: number; period: string }[] {
+  if (plan.status !== "active" && plan.status !== "last-month") return [];
+  // Com uma semana ou menos, o valor semanal seria tudo o que falta.
+  const weekly =
+    plan.weeks > 1 ? [{ cents: plan.weeklyCents, period: "por semana" }] : [];
+  return plan.status === "active"
+    ? [...weekly, { cents: plan.dailyCents, period: "por dia" }]
+    : weekly;
+}
+
 function describePace(pace: Pace) {
   switch (pace.status) {
     case "ahead":
@@ -107,11 +132,17 @@ function describePlan(plan: Plan, goal: GoalSummary) {
         detail: `A data limite era ${deadline}. Você pode continuar guardando no seu ritmo.`,
       };
     case "last-month":
-      return {
-        label: "Falta menos de um mês. Guarde",
-        value: plan.remainingCents,
-        detail: `É o que falta para alcançar sua meta até ${deadline}.`,
-      };
+      return plan.days === 1
+        ? {
+            label: "Último dia. Guarde",
+            value: plan.remainingCents,
+            detail: `É o que falta para alcançar sua meta até ${deadline}.`,
+          }
+        : {
+            label: "Guarde por dia",
+            value: plan.dailyCents,
+            detail: `Durante ${plan.days} dias, para alcançar sua meta até ${deadline}.`,
+          };
     case "active":
       return {
         label: "Guarde por mês",

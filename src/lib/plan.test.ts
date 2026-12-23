@@ -13,6 +13,10 @@ test("divide o que falta pelos meses restantes", () => {
   assert.deepEqual(calculatePlan({ ...base, savedCents: 20000 }), {
     status: "active",
     remainingCents: 480000,
+    days: 365,
+    dailyCents: 1316,
+    weeks: 53,
+    weeklyCents: 9057,
     months: 12,
     monthlyCents: 40000,
   });
@@ -38,14 +42,39 @@ test("o valor mensal sempre cobre o que falta", () => {
   assert.ok(plan.monthlyCents * plan.months >= plan.remainingCents);
 });
 
-test("menos de um mês restante pede o valor que falta", () => {
-  for (const deadline of ["2026-12-23", "2026-12-31", "2027-01-22"]) {
-    assert.deepEqual(
-      calculatePlan({ ...base, deadline }),
-      { status: "last-month", remainingCents: 500000 },
-      deadline,
-    );
+test("menos de um mês restante divide por dia e por semana", () => {
+  // R$ 1.000 em 20 dias: duas semanas completas e mais uma parcial.
+  assert.deepEqual(
+    calculatePlan({ ...base, targetCents: 100000, deadline: "2027-01-12" }),
+    {
+      status: "last-month",
+      remainingCents: 100000,
+      days: 20,
+      dailyCents: 5000,
+      weeks: 3,
+      weeklyCents: 33334,
+    },
+  );
+});
+
+test("no dia do prazo e na véspera, pede tudo de uma vez", () => {
+  for (const deadline of ["2026-12-23", "2026-12-24"]) {
+    const plan = calculatePlan({ ...base, deadline });
+    assert.equal(plan.status, "last-month");
+    if (plan.status !== "last-month") return;
+    assert.equal(plan.days, 1);
+    assert.equal(plan.dailyCents, 500000);
+    assert.equal(plan.weeklyCents, 500000);
   }
+});
+
+test("sete dias são uma semana, oito já contam como duas", () => {
+  const weeks = (deadline: string) => {
+    const plan = calculatePlan({ ...base, deadline });
+    return plan.status === "last-month" ? plan.weeks : plan.status;
+  };
+  assert.equal(weeks("2026-12-30"), 1);
+  assert.equal(weeks("2026-12-31"), 2);
 });
 
 test("identifica prazo vencido", () => {

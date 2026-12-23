@@ -28,11 +28,11 @@ export default function Home() {
         <div className="mx-auto max-w-4xl px-6 pt-14 sm:pt-20">
           <h1 className="max-w-3xl font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
             Sua meta tem data.{" "}
-            <span className="block text-accent">Quanto guardar por mês?</span>
+            <span className="block text-accent">Quanto guardar até lá?</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-on-ink">
-            Diga quanto quer juntar e até quando. A gente faz a conta e refaz a
-            cada aporte.
+            Diga quanto quer juntar e até quando. A gente mostra quanto
+            guardar por dia, semana ou mês e refaz a conta a cada aporte.
           </p>
           <StartLink>Criar minha meta</StartLink>
           <p className="mt-3 text-sm text-on-ink">Grátis. Basta um e-mail e uma senha.</p>
@@ -48,7 +48,7 @@ export default function Home() {
           Atrasou um mês? O plano se ajusta.
         </h2>
         <p className="mt-4 max-w-xl text-lg text-muted">
-          Registre o que guardou e o que precisou retirar. O valor mensal muda
+          Registre o que guardou e o que precisou retirar. Os valores mudam
           na hora, para você sempre saber o próximo passo.
         </p>
         <StartLink>Começar agora</StartLink>

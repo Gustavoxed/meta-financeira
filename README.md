@@ -1,6 +1,6 @@
 # Meta Financeira
 
-Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, quais aportes já foram feitos e quanto falta para chegar lá.
+Aplicação web para acompanhar uma meta financeira: quanto guardar por dia, semana ou mês, quais aportes já foram feitos e quanto falta para chegar lá.
 
 **Acesse:** [meta-financeira-bice.vercel.app](https://meta-financeira-bice.vercel.app)
 
@@ -10,11 +10,11 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 
 - **Cadastrar metas** com valor objetivo e data limite.
 - **Editar a meta** sem perder o histórico de movimentações.
-- **Ver quanto guardar por mês.** O valor é refeito a cada movimentação.
+- **Ver quanto guardar por mês, por semana e por dia.** Os valores são refeitos a cada movimentação.
 - **Registrar aportes e retiradas**, com histórico, data e horário.
 - **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.
 - **Saber se a meta está em dia**, adiantada ou atrasada em relação ao planejado.
-- **Simular outro valor por mês**, ver em que data a meta seria alcançada e usar essa data como prazo.
+- **Simular outro valor** por dia, semana ou mês, ver em que data a meta seria alcançada e usar essa data como prazo.
 - **Criar uma conta** com e-mail e senha para abrir as metas em qualquer aparelho.
 - **Medir a divulgação.** O site guarda os parâmetros UTM do link e mostra quantas visitas viraram meta cadastrada.
 
@@ -62,12 +62,14 @@ O GitHub executa as três a cada proposta de mudança.
 
 ## Decisões
 
-### Cálculo mensal
+### Quanto guardar
 
 - O valor por mês é o que falta dividido pelos meses até o prazo. Os dias que sobram contam como mais um mês.
+- Os valores por semana e por dia seguem a mesma regra e aparecem juntos, para cada pessoa usar o ritmo em que recebe.
+- Com menos de um mês, o destaque passa a ser o valor por dia. Uma meta de R$ 1.000 em 20 dias pede R$ 50 por dia.
 - O resultado é arredondado para cima, para a meta não terminar com centavos a menos.
 - Os valores são tratados em centavos inteiros, para evitar erros de arredondamento.
-- O cálculo tem mensagens próprias para meta atingida, prazo vencido e último mês.
+- O cálculo tem mensagens próprias para meta atingida, prazo vencido e último dia.
 
 ### Aviso de ritmo
 

@@ -1,31 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Field } from "@/components/field";
 import { formatDate, today } from "@/lib/dates";
 import { updateGoal, type Goal } from "@/lib/goals";
 import { formatMoney, parseMoney } from "@/lib/money";
-import { simulate } from "@/lib/simulation";
+import { simulate, type Period } from "@/lib/simulation";
 
 type GoalSimulatorProps = {
   goal: Goal;
   remainingCents: number;
+  initialPeriod: Period;
   onSaved: () => void;
 };
 
-/** Mostra quando a meta seria alcançada com outro valor por mês. */
+const PERIODS: { value: Period; label: string; one: string; many: string }[] = [
+  { value: "day", label: "Dia", one: "dia", many: "dias" },
+  { value: "week", label: "Semana", one: "semana", many: "semanas" },
+  { value: "month", label: "Mês", one: "mês", many: "meses" },
+];
+
+/** Mostra quando a meta seria alcançada com outro valor por dia, semana ou mês. */
 export function GoalSimulator(props: GoalSimulatorProps) {
-  const { goal, remainingCents, onSaved } = props;
+  const { goal, remainingCents, initialPeriod, onSaved } = props;
+  const periodName = useId();
+  const [period, setPeriod] = useState(initialPeriod);
   const [text, setText] = useState("");
   // O erro só aparece ao sair do campo, para não interromper a digitação.
   const [leftField, setLeftField] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const monthlyCents = parseMoney(text);
-  const error = leftField && text.trim() ? amountError(monthlyCents) : undefined;
-  const result = monthlyCents
-    ? simulate({ remainingCents, monthlyCents, today: today() })
+  const { one, many } = PERIODS.find(({ value }) => value === period)!;
+  const amountCents = parseMoney(text);
+  const error = leftField && text.trim() ? amountError(amountCents) : undefined;
+  const result = amountCents
+    ? simulate({ remainingCents, amountCents, period, today: today() })
     : undefined;
 
   async function handleUseDate(deadline: string) {
@@ -51,9 +61,31 @@ export function GoalSimulator(props: GoalSimulatorProps) {
         <h2 id="simulator-title" className="mb-4 text-lg font-semibold">
           E se eu guardar outro valor?
         </h2>
+        <fieldset className="mb-4 grid grid-cols-3 gap-2">
+          <legend className="mb-1 text-sm font-medium">Guardar a cada</legend>
+          {PERIODS.map(({ value, label }) => (
+            <label
+              key={value}
+              className="btn flex h-11 cursor-pointer items-center justify-center rounded-md border border-control bg-white has-checked:border-brand has-checked:bg-brand has-checked:font-semibold has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            >
+              <input
+                type="radio"
+                name={periodName}
+                value={value}
+                checked={period === value}
+                onChange={() => {
+                  setPeriod(value);
+                  setFailed(false);
+                }}
+                className="sr-only"
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <Field
-          label="Quanto consegue guardar por mês (R$)"
-          placeholder="300,00"
+          label={`Quanto consegue guardar por ${one} (R$)`}
+          placeholder={period === "month" ? "300,00" : "50,00"}
           inputMode="decimal"
           autoComplete="off"
           value={text}
@@ -76,14 +108,16 @@ export function GoalSimulator(props: GoalSimulatorProps) {
           {result === null && (
             <p>Com esse valor, levaria mais de 100 anos. Tente um valor maior.</p>
           )}
-          {result && monthlyCents && (
+          {result && amountCents && (
             <>
-              <p>Guardando {formatMoney(monthlyCents)} por mês, você chega lá em</p>
+              <p>
+                Guardando {formatMoney(amountCents)} por {one}, você chega lá em
+              </p>
               <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums">
                 {formatDate(result.date)}
               </p>
               <p className="mt-1 text-muted">
-                Daqui a {result.months === 1 ? "1 mês" : `${result.months} meses`}.{" "}
+                Daqui a {result.count === 1 ? `1 ${one}` : `${result.count} ${many}`}.{" "}
                 {compareWithDeadline(result.date, goal.deadline)}
               </p>
             </>

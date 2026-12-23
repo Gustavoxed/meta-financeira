@@ -17,7 +17,7 @@ const bricolage = Bricolage_Grotesque({
 
 const title = "Meta Financeira";
 const description =
-  "Descubra quanto guardar por mês para alcançar seu objetivo e acompanhe seu progresso.";
+  "Descubra quanto guardar por dia, semana ou mês para alcançar seu objetivo e acompanhe seu progresso.";
 
 export const metadata: Metadata = {
   title,

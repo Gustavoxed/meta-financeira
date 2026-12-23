@@ -1,13 +1,19 @@
+import { toDayNumber } from "./dates.ts";
+
+/** O que falta guardar, dividido pelos dias e pelas semanas até o prazo. */
+type ShortPeriods = {
+  remainingCents: number;
+  days: number;
+  dailyCents: number;
+  weeks: number;
+  weeklyCents: number;
+};
+
 export type Plan =
   | { status: "reached" }
   | { status: "overdue"; remainingCents: number }
-  | { status: "last-month"; remainingCents: number }
-  | {
-      status: "active";
-      remainingCents: number;
-      months: number;
-      monthlyCents: number;
-    };
+  | ({ status: "last-month" } & ShortPeriods)
+  | ({ status: "active"; months: number; monthlyCents: number } & ShortPeriods);
 
 type PlanInput = {
   targetCents: number;
@@ -26,7 +32,7 @@ export function fullMonthsBetween(start: string, end: string): number {
   return endDay < day ? monthsApart - 1 : monthsApart;
 }
 
-/** Calcula quanto falta guardar por mês para cumprir o prazo da meta. */
+/** Calcula quanto falta guardar por dia, semana e mês para cumprir o prazo. */
 export function calculatePlan(input: PlanInput): Plan {
   const { targetCents, savedCents, deadline, today } = input;
 
@@ -34,13 +40,24 @@ export function calculatePlan(input: PlanInput): Plan {
   if (remainingCents <= 0) return { status: "reached" };
   if (deadline < today) return { status: "overdue", remainingCents };
 
-  const fullMonths = fullMonthsBetween(today, deadline);
-  if (fullMonths < 1) return { status: "last-month", remainingCents };
-
-  // Os dias que sobram contam como mais um mês, pois ainda dá tempo de guardar.
-  const months = deadline.slice(8) === today.slice(8) ? fullMonths : fullMonths + 1;
-
   // Arredonda para cima: centavos a menos deixariam a meta incompleta no prazo.
-  const monthlyCents = Math.ceil(remainingCents / months);
-  return { status: "active", remainingCents, months, monthlyCents };
+  const split = (periods: number) => Math.ceil(remainingCents / periods);
+
+  // No dia do prazo ainda dá tempo de guardar, então resta ao menos um dia.
+  const days = Math.max(1, toDayNumber(deadline) - toDayNumber(today));
+  const weeks = Math.ceil(days / 7);
+  const shortPeriods = {
+    remainingCents,
+    days,
+    dailyCents: split(days),
+    weeks,
+    weeklyCents: split(weeks),
+  };
+
+  const fullMonths = fullMonthsBetween(today, deadline);
+  if (fullMonths < 1) return { status: "last-month", ...shortPeriods };
+
+  // Os dias que sobram contam como mais um mês, assim como nas semanas.
+  const months = deadline.slice(8) === today.slice(8) ? fullMonths : fullMonths + 1;
+  return { status: "active", ...shortPeriods, months, monthlyCents: split(months) };
 }
