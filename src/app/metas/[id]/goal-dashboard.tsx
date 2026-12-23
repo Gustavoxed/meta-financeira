@@ -6,12 +6,12 @@ import { AnimatedMoney } from "@/components/animated-money";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { DepositsChart } from "@/components/deposits-chart";
 import { EvolutionChart } from "@/components/evolution-chart";
+import { LoadError } from "@/components/load-error";
 import { PlanHighlight } from "@/components/plan-highlight";
 import { formatDate, today } from "@/lib/dates";
 import { deleteGoal, getGoal } from "@/lib/goals";
 import { calculatePlan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
-import { LoadError } from "../load-error";
 import { TransactionForm } from "./transaction-form";
 import { TransactionHistory } from "./transaction-history";
 

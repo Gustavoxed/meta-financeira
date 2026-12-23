@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConversionSummary } from "@/components/conversion-summary";
 import { ExamplePanel } from "@/components/example-panel";
 import { VisitTracker } from "@/components/visit-tracker";
 
@@ -43,6 +44,8 @@ export default function Home() {
           Começar agora
         </Link>
       </section>
+
+      <ConversionSummary />
     </main>
   );
 }

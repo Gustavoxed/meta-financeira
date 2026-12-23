@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LoadError } from "@/components/load-error";
 import { formatDate, today } from "@/lib/dates";
 import { listGoals, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
@@ -9,7 +10,6 @@ import { calculatePlan } from "@/lib/plan";
 import { formatPercent, progressPercent } from "@/lib/progress";
 import { useLoad } from "@/lib/use-load";
 import { GoalForm } from "./goal-form";
-import { LoadError } from "./load-error";
 
 function planSummary(goal: Goal): string {
   const plan = calculatePlan({ ...goal, today: today() });

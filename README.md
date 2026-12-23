@@ -23,6 +23,8 @@ https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&
 - A visita é marcada como convertida pelo banco, no momento em que a meta é salva.
 - Nenhum dado pessoal é guardado na visita.
 
+A página inicial mostra quantas visitas viraram meta, e [/resultados](https://meta-financeira-bice.vercel.app/resultados) detalha por campanha. As visitas individuais não podem ser lidas pelo site: o banco só entrega os totais.
+
 ## Como rodar
 
 É preciso ter o Node.js instalado e um projeto no Supabase.
