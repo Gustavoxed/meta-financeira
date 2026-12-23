@@ -1,0 +1,118 @@
+"use client";
+
+import { useCallback } from "react";
+import { formatDate, today } from "@/lib/dates";
+import { getGoal, type Goal } from "@/lib/goals";
+import { formatMoney } from "@/lib/money";
+import { calculatePlan, type Plan } from "@/lib/plan";
+import { useLoad } from "@/lib/use-load";
+import { LoadError } from "../load-error";
+
+export function GoalDashboard({ id }: { id: string }) {
+  const { state, retry } = useLoad(useCallback(() => getGoal(id), [id]));
+
+  if (state.status === "loading") {
+    return (
+      <p role="status" className="mt-8 text-muted">
+        Carregando o painel…
+      </p>
+    );
+  }
+
+  if (state.status === "error") {
+    return (
+      <LoadError message="Não foi possível carregar o painel." onRetry={retry} />
+    );
+  }
+
+  const goal = state.data;
+  if (!goal) {
+    return (
+      <div className="mt-8">
+        <h1 className="text-3xl font-bold tracking-tight">Meta não encontrada</h1>
+        <p className="mt-3 max-w-xl text-muted">
+          Ela pode ter sido criada em outro navegador. As metas só aparecem no
+          navegador em que foram cadastradas.
+        </p>
+      </div>
+    );
+  }
+
+  const plan = calculatePlan({ ...goal, today: today() });
+  return (
+    <>
+      <header className="mt-4">
+        <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">
+          {goal.name}
+        </h1>
+        <p className="mt-1 text-muted">Prazo: {formatDate(goal.deadline)}</p>
+      </header>
+      <PlanHighlight plan={plan} goal={goal} />
+      <dl className="mt-6 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
+        <Figure label="Guardado" cents={goal.savedCents} />
+        <Figure
+          label="Falta"
+          cents={plan.status === "reached" ? 0 : plan.remainingCents}
+        />
+        <Figure label="Objetivo" cents={goal.targetCents} />
+      </dl>
+    </>
+  );
+}
+
+function PlanHighlight({ plan, goal }: { plan: Plan; goal: Goal }) {
+  const { label, value, detail } = describePlan(plan, goal);
+  return (
+    <section
+      aria-label="Seu plano"
+      className="mt-8 rounded-lg bg-brand-deep p-6 text-white sm:p-8"
+    >
+      <p className="text-on-deep">{label}</p>
+      <p className="mt-1 text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
+        {value}
+      </p>
+      <p className="mt-3 max-w-xl text-on-deep">{detail}</p>
+    </section>
+  );
+}
+
+function describePlan(plan: Plan, goal: Goal) {
+  const deadline = formatDate(goal.deadline);
+  switch (plan.status) {
+    case "reached":
+      return {
+        label: "Parabéns",
+        value: "Meta atingida",
+        detail: `Você guardou ${formatMoney(goal.savedCents)} e alcançou seu objetivo.`,
+      };
+    case "overdue":
+      return {
+        label: "O prazo terminou e ainda faltam",
+        value: formatMoney(plan.remainingCents),
+        detail: `A data limite era ${deadline}. Você pode continuar guardando no seu ritmo.`,
+      };
+    case "last-month":
+      return {
+        label: "Falta menos de um mês. Guarde",
+        value: formatMoney(plan.remainingCents),
+        detail: `É o que falta para alcançar sua meta até ${deadline}.`,
+      };
+    case "active":
+      return {
+        label: "Guarde por mês",
+        value: formatMoney(plan.monthlyCents),
+        detail: `${plan.months === 1 ? "Durante 1 mês" : `Durante ${plan.months} meses`}, para alcançar sua meta até ${deadline}.`,
+      };
+  }
+}
+
+function Figure({ label, cents }: { label: string; cents: number }) {
+  return (
+    <div>
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="mt-1 text-2xl font-semibold tabular-nums wrap-anywhere">
+        {formatMoney(cents)}
+      </dd>
+    </div>
+  );
+}

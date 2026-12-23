@@ -42,8 +42,7 @@ export default function Home() {
       </ol>
 
       <p className="mt-12 text-sm text-muted">
-        Em construção: o cálculo mensal e o progresso chegam nas próximas
-        versões.
+        Em construção: os aportes e os gráficos chegam nas próximas versões.
       </p>
     </main>
   );
