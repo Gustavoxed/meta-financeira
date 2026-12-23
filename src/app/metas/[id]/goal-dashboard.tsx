@@ -16,6 +16,7 @@ import { calculatePace } from "@/lib/pace";
 import { calculatePlan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
 import { GoalHeader } from "./goal-header";
+import { GoalSimulator } from "./goal-simulator";
 import { TransactionForm } from "./transaction-form";
 import { TransactionHistory } from "./transaction-history";
 
@@ -74,6 +75,13 @@ export function GoalDashboard({ id }: { id: string }) {
         <Figure label="Objetivo" cents={goal.targetCents} />
       </dl>
       <AccountInvite />
+      {plan.status !== "reached" && (
+        <GoalSimulator
+          goal={goal}
+          remainingCents={plan.remainingCents}
+          onSaved={refresh}
+        />
+      )}
       {goal.transactions.length > 0 && (
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           <EvolutionChart

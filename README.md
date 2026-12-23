@@ -14,6 +14,7 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 - **Registrar aportes e retiradas**, com histórico, data e horário.
 - **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.
 - **Saber se a meta está em dia**, adiantada ou atrasada em relação ao planejado.
+- **Simular outro valor por mês**, ver em que data a meta seria alcançada e usar essa data como prazo.
 - **Criar uma conta** com e-mail e senha para abrir as metas em qualquer aparelho.
 - **Medir a divulgação.** O site guarda os parâmetros UTM do link e mostra quantas visitas viraram meta cadastrada.
 

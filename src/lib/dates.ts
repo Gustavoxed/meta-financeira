@@ -34,6 +34,17 @@ export function addMonths(month: string, amount: number): string {
     .slice(0, 7);
 }
 
+/**
+ * Soma meses a uma data no formato AAAA-MM-DD. Se o mês não tem aquele dia,
+ * usa o último: 31/01 mais um mês vira 28/02.
+ */
+export function addMonthsToDate(date: string, amount: number): string {
+  const month = addMonths(date.slice(0, 7), amount);
+  const lastDay = fromDayNumber(toDayNumber(`${addMonths(month, 1)}-01`) - 1);
+  const sameDay = `${month}-${date.slice(8)}`;
+  return sameDay < lastDay ? sameDay : lastDay;
+}
+
 /** Converte 2026-12 em "dezembro de 2026". */
 export function formatMonth(month: string): string {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("pt-BR", {
