@@ -1,7 +1,11 @@
 import { getSupabase } from "./supabase.ts";
 import type { TransactionInput } from "./transaction-form.ts";
 
-export type Transaction = TransactionInput & { id: string };
+export type Transaction = TransactionInput & {
+  id: string;
+  /** Momento em que foi registrada, definido pelo banco. */
+  recordedAt: string;
+};
 
 /** O banco recusou a operação porque o saldo da meta ficaria negativo. */
 export class NegativeBalanceError extends Error {}

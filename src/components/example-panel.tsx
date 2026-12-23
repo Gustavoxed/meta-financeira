@@ -7,21 +7,21 @@ import { PlanHighlight } from "@/components/plan-highlight";
 import { formatMoneyShort } from "@/lib/money";
 import { calculatePlan } from "@/lib/plan";
 import { balanceByDay, balanceOn } from "@/lib/progress";
-import type { Transaction } from "@/lib/transactions";
+import type { TransactionInput } from "@/lib/transaction-form";
 
 // Exemplo com datas fixas, exibido com os mesmos componentes do painel real.
 const TODAY = "2026-12-20";
 const DEADLINE = "2027-07-20";
 const TARGET_CENTS = 500000;
-const TRANSACTIONS: Transaction[] = [
-  { id: "8", type: "deposit", cents: 15000, date: "2026-12-18" },
-  { id: "7", type: "deposit", cents: 30000, date: "2026-12-05" },
-  { id: "6", type: "withdrawal", cents: 10000, date: "2026-11-21" },
-  { id: "5", type: "deposit", cents: 45000, date: "2026-11-06" },
-  { id: "4", type: "deposit", cents: 25000, date: "2026-10-09" },
-  { id: "3", type: "deposit", cents: 40000, date: "2026-09-04" },
-  { id: "2", type: "deposit", cents: 35000, date: "2026-08-07" },
-  { id: "1", type: "deposit", cents: 40000, date: "2026-07-10" },
+const TRANSACTIONS: TransactionInput[] = [
+  { type: "deposit", cents: 15000, date: "2026-12-18" },
+  { type: "deposit", cents: 30000, date: "2026-12-05" },
+  { type: "withdrawal", cents: 10000, date: "2026-11-21" },
+  { type: "deposit", cents: 45000, date: "2026-11-06" },
+  { type: "deposit", cents: 25000, date: "2026-10-09" },
+  { type: "deposit", cents: 40000, date: "2026-09-04" },
+  { type: "deposit", cents: 35000, date: "2026-08-07" },
+  { type: "deposit", cents: 40000, date: "2026-07-10" },
 ];
 const AMOUNTS = [10000, 25000, 50000];
 
@@ -29,10 +29,10 @@ const AMOUNTS = [10000, 25000, 50000];
 export function ExamplePanel() {
   const [extraCents, setExtraCents] = useState(0);
 
-  const transactions: Transaction[] =
+  const transactions: TransactionInput[] =
     extraCents > 0
       ? [
-          { id: "extra", type: "deposit", cents: extraCents, date: TODAY },
+          { type: "deposit", cents: extraCents, date: TODAY },
           ...TRANSACTIONS,
         ]
       : TRANSACTIONS;

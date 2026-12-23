@@ -11,10 +11,10 @@ import {
 import { formatDate, fromDayNumber, toDayNumber } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { axisTicks, balanceByDay, balanceOn } from "@/lib/progress";
-import type { Transaction } from "@/lib/transactions";
+import type { TransactionInput } from "@/lib/transaction-form";
 
 type EvolutionChartProps = {
-  transactions: Transaction[];
+  transactions: TransactionInput[];
   targetCents: number;
   today: string;
 };

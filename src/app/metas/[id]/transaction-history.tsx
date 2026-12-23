@@ -1,7 +1,7 @@
 "use client";
 
 import { ConfirmDelete } from "@/components/confirm-delete";
-import { formatDate } from "@/lib/dates";
+import { formatRecordedAt } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import {
   deleteTransaction,
@@ -37,7 +37,10 @@ export function TransactionHistory(props: TransactionHistoryProps) {
             const isDeposit = transaction.type === "deposit";
             const type = isDeposit ? "Aporte" : "Retirada";
             const amount = formatMoney(transaction.cents);
-            const date = formatDate(transaction.date);
+            const date = formatRecordedAt(
+              transaction.date,
+              transaction.recordedAt,
+            );
             return (
               <li key={transaction.id} className="animate-enter py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
