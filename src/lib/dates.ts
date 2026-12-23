@@ -15,6 +15,34 @@ export function isValidDate(date: string): boolean {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date);
 }
 
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
+/** Converte a data em um número de dias, para calcular distâncias. */
+export function toDayNumber(date: string): number {
+  return Date.parse(`${date}T00:00:00Z`) / DAY_IN_MS;
+}
+
+export function fromDayNumber(day: number): string {
+  return new Date(day * DAY_IN_MS).toISOString().slice(0, 10);
+}
+
+/** Soma meses a um mês no formato AAAA-MM. */
+export function addMonths(month: string, amount: number): string {
+  const [year, number] = month.split("-").map(Number);
+  return new Date(Date.UTC(year, number - 1 + amount, 1))
+    .toISOString()
+    .slice(0, 7);
+}
+
+/** Converte 2026-12 em "dezembro de 2026". */
+export function formatMonth(month: string): string {
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("pt-BR", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Converte 2027-12-01 em 01/12/2027. */
 export function formatDate(date: string): string {
   return date.split("-").reverse().join("/");

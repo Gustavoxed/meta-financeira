@@ -40,10 +40,6 @@ export default function Home() {
           </li>
         ))}
       </ol>
-
-      <p className="mt-12 text-sm text-muted">
-        Em construção: os gráficos chegam na próxima versão.
-      </p>
     </main>
   );
 }
