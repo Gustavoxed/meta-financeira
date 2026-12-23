@@ -39,7 +39,7 @@ export function TransactionHistory(props: TransactionHistoryProps) {
             const amount = formatMoney(transaction.cents);
             const date = formatDate(transaction.date);
             return (
-              <li key={transaction.id} className="py-3">
+              <li key={transaction.id} className="animate-enter py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <p className="font-medium">{type}</p>
                   <p className="font-semibold tabular-nums">

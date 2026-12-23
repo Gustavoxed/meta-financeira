@@ -1,3 +1,4 @@
+import { AnimatedMoney } from "@/components/animated-money";
 import { formatDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import type { Plan } from "@/lib/plan";
@@ -21,7 +22,7 @@ export function PlanHighlight({ plan, goal }: PlanHighlightProps) {
       <div>
         <p className="text-on-brand">{label}</p>
         <p className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
-          {value}
+          {typeof value === "number" ? <AnimatedMoney cents={value} /> : value}
         </p>
         <p className="mt-3 max-w-xl text-on-brand">{detail}</p>
       </div>
@@ -49,7 +50,7 @@ function Progress({ goal }: { goal: GoalSummary }) {
         className="mt-3 h-3 overflow-hidden rounded-full bg-black/30"
       >
         <div
-          className="h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none"
+          className="h-full origin-left animate-grow-x rounded-full bg-accent transition-[width] duration-600 ease-out"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -69,19 +70,19 @@ function describePlan(plan: Plan, goal: GoalSummary) {
     case "overdue":
       return {
         label: "O prazo terminou e ainda faltam",
-        value: formatMoney(plan.remainingCents),
+        value: plan.remainingCents,
         detail: `A data limite era ${deadline}. Você pode continuar guardando no seu ritmo.`,
       };
     case "last-month":
       return {
         label: "Falta menos de um mês. Guarde",
-        value: formatMoney(plan.remainingCents),
+        value: plan.remainingCents,
         detail: `É o que falta para alcançar sua meta até ${deadline}.`,
       };
     case "active":
       return {
         label: "Guarde por mês",
-        value: formatMoney(plan.monthlyCents),
+        value: plan.monthlyCents,
         detail: `${plan.months === 1 ? "Durante 1 mês" : `Durante ${plan.months} meses`}, para alcançar sua meta até ${deadline}.`,
       };
   }

@@ -89,7 +89,7 @@ export function TransactionForm(props: TransactionFormProps) {
         {TYPES.map(({ value, label }) => (
           <label
             key={value}
-            className="flex h-11 cursor-pointer items-center gap-2 rounded-md border border-control bg-white px-3 has-checked:border-brand has-checked:font-semibold has-checked:text-brand"
+            className="btn flex h-11 cursor-pointer items-center gap-2 rounded-md border border-control bg-white px-3 has-checked:border-brand has-checked:font-semibold has-checked:text-brand"
           >
             <input
               type="radio"
@@ -120,7 +120,7 @@ export function TransactionForm(props: TransactionFormProps) {
       <button
         type="submit"
         disabled={saving}
-        className="h-11 rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+        className="btn h-11 rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
       >
         {saving ? "Registrando…" : "Registrar"}
       </button>

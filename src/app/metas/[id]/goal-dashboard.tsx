@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import { AnimatedMoney } from "@/components/animated-money";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { DepositsChart } from "@/components/deposits-chart";
 import { EvolutionChart } from "@/components/evolution-chart";
 import { PlanHighlight } from "@/components/plan-highlight";
 import { formatDate, today } from "@/lib/dates";
 import { deleteGoal, getGoal } from "@/lib/goals";
-import { formatMoney } from "@/lib/money";
 import { calculatePlan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
 import { LoadError } from "../load-error";
@@ -110,7 +110,7 @@ function Figure({ label, cents }: { label: string; cents: number }) {
     <div>
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="mt-1 text-2xl font-semibold tabular-nums wrap-anywhere">
-        {formatMoney(cents)}
+        <AnimatedMoney cents={cents} />
       </dd>
     </div>
   );

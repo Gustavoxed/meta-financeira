@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import Link from "next/link";
+import { ClickEffect } from "@/components/click-effect";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <ClickEffect />
         <header className="bg-ink text-white">
           <nav
             aria-label="Principal"
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-display text-lg font-bold">
               Meta Financeira
             </Link>
-            <Link href="/metas" className="font-medium hover:text-accent">
+            <Link href="/metas" className="font-medium transition-colors hover:text-accent">
               Minhas metas
             </Link>
           </nav>
