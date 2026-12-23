@@ -24,6 +24,7 @@ type ChartFrameProps = {
 export function ChartFrame({ label, children, tooltip }: ChartFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -34,8 +35,25 @@ export function ChartFrame({ label, children, tooltip }: ChartFrameProps) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setSeen(true);
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div ref={ref} className="relative" style={{ height: CHART_HEIGHT }}>
+    <div
+      ref={ref}
+      data-seen={seen}
+      className="relative"
+      style={{ height: CHART_HEIGHT }}
+    >
       {width > 0 && (
         <svg
           role="img"

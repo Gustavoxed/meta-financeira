@@ -83,7 +83,7 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
       <button
         type="submit"
         disabled={saving}
-        className="h-11 rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+        className="btn h-11 rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
       >
         {saving ? "Salvando…" : "Criar meta"}
       </button>

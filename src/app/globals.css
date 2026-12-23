@@ -2,18 +2,25 @@
 
 @theme inline {
   --color-background: #ffffff;
-  --color-surface: #f1f6f3;
-  --color-foreground: #17231d;
-  --color-muted: #55635b;
-  --color-line: #d9e2dc;
-  --color-control: #7c8b82;
-  --color-brand: #0b7a4b;
-  --color-brand-dark: #086039;
-  --color-brand-deep: #0c3b29;
-  --color-on-deep: #c3dccf;
-  --color-mint: #6fd3a3;
+  --color-surface: #f1f4f9;
+  --color-foreground: #171717;
+  --color-muted: #5b656e;
+  --color-line: #dee3e9;
+  --color-control: #7d8791;
+  --color-brand: #1a47f7;
+  --color-brand-dark: #1236c4;
+  --color-on-brand: #dfe6ff;
+  --color-accent: #62d6ff;
+  --color-ink: #0b0d12;
+  --color-on-ink: #c5ccd6;
   --color-danger: #b42318;
+  --animate-enter: enter 250ms ease-out;
+  --animate-grow-x: grow-x 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-grow-y: grow-y 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-draw: draw 1s ease-in-out;
+  --animate-fade: fade 1s ease-out;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
 }
 
 body {
@@ -23,4 +30,90 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+.bg-ink :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@layer components {
+  .btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 120ms ease-out,
+      color 150ms,
+      background-color 150ms,
+      border-color 150ms;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  /* Onda do clique, animada em click-effect.tsx. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    width: 40px;
+    height: 40px;
+    margin: -20px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Os gráficos só se desenham quando aparecem na tela. */
+[data-seen="false"] * {
+  animation-play-state: paused;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Respeita quem pediu menos movimento no aparelho. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

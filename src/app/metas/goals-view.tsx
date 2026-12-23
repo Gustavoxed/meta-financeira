@@ -6,7 +6,7 @@ import { formatDate, today } from "@/lib/dates";
 import { listGoals, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
 import { calculatePlan } from "@/lib/plan";
-import { formatPercent } from "@/lib/progress";
+import { formatPercent, progressPercent } from "@/lib/progress";
 import { useLoad } from "@/lib/use-load";
 import { GoalForm } from "./goal-form";
 import { LoadError } from "./load-error";
@@ -56,9 +56,9 @@ export function GoalsView() {
             <li key={goal.id}>
               <Link
                 href={`/metas/${goal.id}`}
-                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+                className="group -mx-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-md px-3 py-4 transition-colors hover:bg-surface active:bg-line"
               >
-                <h2 className="min-w-0 font-semibold wrap-anywhere group-hover:text-brand">
+                <h2 className="min-w-0 font-semibold wrap-anywhere transition-colors group-hover:text-brand">
                   {goal.name}
                 </h2>
                 <p className="font-semibold tabular-nums">{planSummary(goal)}</p>
@@ -66,6 +66,17 @@ export function GoalsView() {
                   {formatPercent(goal.savedCents, goal.targetCents)} de{" "}
                   {formatMoney(goal.targetCents)} até {formatDate(goal.deadline)}
                 </p>
+                <div
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line"
+                >
+                  <div
+                    className="h-full origin-left animate-grow-x rounded-full bg-brand"
+                    style={{
+                      width: `${progressPercent(goal.savedCents, goal.targetCents)}%`,
+                    }}
+                  />
+                </div>
               </Link>
             </li>
           ))}

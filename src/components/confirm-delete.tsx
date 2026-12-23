@@ -35,7 +35,7 @@ export function ConfirmDelete(props: ConfirmDeleteProps) {
   return (
     <div className="text-sm">
       {open ? (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="flex animate-enter flex-wrap items-center gap-x-4 gap-y-1">
           <span>{question}</span>
           <button
             type="button"

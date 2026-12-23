@@ -2,6 +2,7 @@ import type { GoalInput } from "./goal-form.ts";
 import { ensureSession, getSupabase } from "./supabase.ts";
 import type { TransactionType } from "./transaction-form.ts";
 import type { Transaction } from "./transactions.ts";
+import { currentVisitId, markVisitConverted } from "./visits.ts";
 
 export type Goal = GoalInput & {
   id: string;
@@ -100,11 +101,13 @@ export async function createGoal(input: GoalInput): Promise<string> {
       name: input.name,
       target_amount: input.targetCents / 100,
       deadline: input.deadline,
+      visit_id: await currentVisitId(),
     })
     .select("id")
     .single()
     .overrideTypes<{ id: string }, { merge: false }>();
   if (error) throw error;
+  markVisitConverted();
   return data.id;
 }
 

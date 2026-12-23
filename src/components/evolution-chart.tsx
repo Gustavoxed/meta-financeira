@@ -94,7 +94,7 @@ export function EvolutionChart(props: EvolutionChartProps) {
                 <YAxis ticks={ticks} min={min} max={max} width={width} />
                 <path
                   d={`${line}V${y(0)}H${x(firstDay)}Z`}
-                  className="fill-brand/10"
+                  className="animate-fade fill-brand/10"
                 />
                 <line
                   x1={MARGIN.left}
@@ -114,10 +114,11 @@ export function EvolutionChart(props: EvolutionChartProps) {
                 </text>
                 <path
                   d={line}
+                  pathLength={1}
                   fill="none"
                   strokeWidth={2}
                   strokeLinejoin="round"
-                  className="stroke-brand"
+                  className="animate-draw stroke-brand"
                 />
                 {hovered && (
                   <line

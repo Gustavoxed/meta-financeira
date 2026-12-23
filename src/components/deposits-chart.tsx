@@ -61,7 +61,7 @@ export function DepositsChart({ transactions, today }: DepositsChartProps) {
   }
 
   const monthButton =
-    "size-11 rounded-md border border-control text-lg hover:border-brand hover:text-brand disabled:opacity-40";
+    "btn size-11 rounded-md border border-control text-lg hover:border-brand hover:text-brand disabled:opacity-40";
 
   return (
     <section aria-labelledby="deposits-title" className="min-w-0">
@@ -135,7 +135,7 @@ export function DepositsChart({ transactions, today }: DepositsChartProps) {
                       {height > 0 && (
                         <path
                           d={`M${left},${PLOT_BOTTOM}V${top + radius}q0,${-radius} ${radius},${-radius}h${barWidth - 2 * radius}q${radius},0 ${radius},${radius}V${PLOT_BOTTOM}Z`}
-                          className="fill-brand"
+                          className="origin-bottom animate-grow-y fill-brand [transform-box:fill-box]"
                         />
                       )}
                       {(number === 1 || number % 5 === 0) && (
