@@ -94,8 +94,7 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
       </p>
       {account.status === "guest" && (
         <p className="text-sm text-muted">
-          Não precisa de conta para começar. Sem ela, suas metas ficam só neste
-          navegador.
+          Sem conta, suas metas ficam só neste navegador.
         </p>
       )}
     </form>

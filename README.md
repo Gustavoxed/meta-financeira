@@ -28,7 +28,7 @@ Os gráficos são feitos em SVG, sem biblioteca adicional.
 
 É preciso ter o Node.js 22.18 ou mais recente e um projeto no Supabase.
 
-1. No Supabase, em **Authentication**, ligue **Allow anonymous sign-ins** e desligue **Confirm email**.
+1. No Supabase, em **Authentication**, desligue **Confirm email** nas opções de e-mail.
 2. No **SQL Editor**, execute os arquivos de `supabase/migrations`, em ordem e uma vez cada.
 3. Copie `.env.example` para `.env.local` e preencha a URL e a chave pública (*publishable key*) do projeto. A chave secreta não é usada.
 4. Instale as dependências e inicie o site:
@@ -74,9 +74,9 @@ O GitHub executa as três a cada proposta de mudança.
 
 ### Contas
 
-- Os botões da página inicial levam ao cadastro, para as metas já nascerem guardadas em uma conta.
-- Quem abre `/metas` direto também pode cadastrar uma meta sem conta. O site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
-- Quem entra em uma conta existente leva junto as metas cadastradas no navegador.
+- É preciso ter conta para cadastrar metas, para elas já nascerem guardadas e abrirem em qualquer aparelho.
+- A página inicial tem uma simulação do painel, para a pessoa experimentar antes de se cadastrar.
+- Nas primeiras versões, dava para cadastrar metas sem conta. Quem fez isso continua com acesso a elas e pode levá-las para uma conta.
 
 ### Visitas e campanhas
 
@@ -95,7 +95,6 @@ https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&
 ## Limitações conhecidas
 
 - Não há confirmação de e-mail nem recuperação de senha, porque dependem de um serviço de envio de e-mails.
-- Quem usa o site sem conta perde o acesso às metas se limpar os dados do navegador.
 
 ## Organização
 

@@ -1,5 +1,5 @@
 import type { GoalInput } from "./goal-form.ts";
-import { ensureSession, getSupabase } from "./supabase.ts";
+import { getSupabase } from "./supabase.ts";
 import type { TransactionType } from "./transaction-form.ts";
 import type { Transaction } from "./transactions.ts";
 import { currentVisitId, markVisitConverted } from "./visits.ts";
@@ -94,9 +94,8 @@ export async function getGoal(id: string): Promise<Goal | null> {
   return data && toGoal(data);
 }
 
-/** Salva a meta e retorna o id dela. */
+/** Salva a meta e retorna o id dela. O banco recusa quem não tem sessão. */
 export async function createGoal(input: GoalInput): Promise<string> {
-  await ensureSession();
   const { data, error } = await getSupabase()
     .from("goals")
     .insert({

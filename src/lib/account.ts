@@ -4,7 +4,10 @@ import { createTemporaryClient, getSupabase } from "./supabase.ts";
 
 export type Account =
   | { status: "loading" }
-  /** Sem conta. A sessão anônima só existe depois da primeira meta. */
+  /**
+   * Sem conta. A sessão existe para quem cadastrou metas quando o site ainda
+   * não exigia conta: essa pessoa mantém o acesso a elas.
+   */
   | { status: "guest"; hasSession: boolean }
   | { status: "member"; id: string; email: string };
 

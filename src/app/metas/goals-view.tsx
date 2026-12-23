@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { AccountInvite } from "@/components/account-invite";
 import { LoadError } from "@/components/load-error";
+import { useAccount } from "@/lib/account";
 import { formatDate, today } from "@/lib/dates";
 import { listGoals, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
@@ -28,9 +30,15 @@ function planSummary(goal: Goal): string {
 
 export function GoalsView() {
   const router = useRouter();
+  const account = useAccount();
   const { state, retry } = useLoad(listGoals);
+  const isVisitor = account.status === "guest" && !account.hasSession;
 
-  if (state.status === "loading") {
+  useEffect(() => {
+    if (isVisitor) router.replace("/criar-conta");
+  }, [isVisitor, router]);
+
+  if (isVisitor || account.status === "loading" || state.status === "loading") {
     return (
       <p role="status" className="mt-8 text-muted">
         Carregando suas metas…
