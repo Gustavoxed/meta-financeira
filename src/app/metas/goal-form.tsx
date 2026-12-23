@@ -3,7 +3,7 @@
 import { useState, type ComponentProps, type FormEvent } from "react";
 import { today } from "@/lib/dates";
 import { validateGoal, type GoalErrors, type GoalFields } from "@/lib/goal-form";
-import { createGoal, type Goal } from "@/lib/goals";
+import { createGoal } from "@/lib/goals";
 
 type FieldProps = ComponentProps<"input"> & {
   name: keyof GoalFields;
@@ -34,10 +34,10 @@ function Field({ label, error, ...input }: FieldProps) {
   );
 }
 
-export function GoalForm({ onCreated }: { onCreated: (goal: Goal) => void }) {
+export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
   const [errors, setErrors] = useState<GoalErrors>({});
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ text: string; failed: boolean }>();
+  const [failed, setFailed] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,7 +51,7 @@ export function GoalForm({ onCreated }: { onCreated: (goal: Goal) => void }) {
       deadline: String(data.get("deadline") ?? ""),
     };
 
-    setMessage(undefined);
+    setFailed(false);
     const result = validateGoal(fields, today());
     if (!result.ok) {
       setErrors(result.errors);
@@ -67,15 +67,11 @@ export function GoalForm({ onCreated }: { onCreated: (goal: Goal) => void }) {
     setErrors({});
     setSaving(true);
     try {
-      const goal = await createGoal(result.goal);
+      const id = await createGoal(result.goal);
       form.reset();
-      onCreated(goal);
-      setMessage({ text: "Meta criada.", failed: false });
+      onCreated(id);
     } catch {
-      setMessage({
-        text: "Não foi possível salvar a meta. Tente de novo.",
-        failed: true,
-      });
+      setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -119,11 +115,8 @@ export function GoalForm({ onCreated }: { onCreated: (goal: Goal) => void }) {
       >
         {saving ? "Salvando…" : "Criar meta"}
       </button>
-      <p
-        role="status"
-        className={`text-sm empty:hidden ${message?.failed ? "text-danger" : "text-brand"}`}
-      >
-        {message?.text}
+      <p role="alert" className="text-sm text-danger empty:hidden">
+        {failed && "Não foi possível salvar a meta. Tente de novo."}
       </p>
       <p className="text-sm text-muted">
         Não precisa de cadastro. Suas metas ficam ligadas a este navegador.
