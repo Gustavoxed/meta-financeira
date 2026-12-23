@@ -12,8 +12,10 @@
   --color-brand-deep: #0c3b29;
   --color-on-deep: #c3dccf;
   --color-mint: #6fd3a3;
+  --color-mint-soft: #bdebd2;
   --color-danger: #b42318;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
 }
 
 body {

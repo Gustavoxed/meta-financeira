@@ -1,0 +1,88 @@
+import { formatDate } from "@/lib/dates";
+import { formatMoney } from "@/lib/money";
+import type { Plan } from "@/lib/plan";
+import { formatPercent, progressPercent } from "@/lib/progress";
+
+type GoalSummary = {
+  targetCents: number;
+  savedCents: number;
+  deadline: string;
+};
+
+type PlanHighlightProps = { plan: Plan; goal: GoalSummary };
+
+export function PlanHighlight({ plan, goal }: PlanHighlightProps) {
+  const { label, value, detail } = describePlan(plan, goal);
+  return (
+    <section
+      aria-label="Seu plano"
+      className="grid gap-8 rounded-lg bg-brand-deep p-6 text-white sm:p-8 md:grid-cols-[3fr_2fr] md:items-end"
+    >
+      <div>
+        <p className="text-on-deep">{label}</p>
+        <p className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
+          {value}
+        </p>
+        <p className="mt-3 max-w-xl text-on-deep">{detail}</p>
+      </div>
+      <Progress goal={goal} />
+    </section>
+  );
+}
+
+function Progress({ goal }: { goal: GoalSummary }) {
+  const percent = progressPercent(goal.savedCents, goal.targetCents);
+  const text = formatPercent(goal.savedCents, goal.targetCents);
+  return (
+    <div>
+      <p className="text-on-deep">Você já alcançou</p>
+      <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums">
+        {text}
+      </p>
+      <div
+        role="progressbar"
+        aria-label="Progresso da meta"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        aria-valuetext={`${text}: ${formatMoney(goal.savedCents)} de ${formatMoney(goal.targetCents)}`}
+        className="mt-3 h-3 overflow-hidden rounded-full bg-white/20"
+      >
+        <div
+          className="h-full rounded-full bg-mint transition-[width] duration-500 motion-reduce:transition-none"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function describePlan(plan: Plan, goal: GoalSummary) {
+  const deadline = formatDate(goal.deadline);
+  switch (plan.status) {
+    case "reached":
+      return {
+        label: "Parabéns",
+        value: "Meta atingida",
+        detail: `Você guardou ${formatMoney(goal.savedCents)} e alcançou seu objetivo.`,
+      };
+    case "overdue":
+      return {
+        label: "O prazo terminou e ainda faltam",
+        value: formatMoney(plan.remainingCents),
+        detail: `A data limite era ${deadline}. Você pode continuar guardando no seu ritmo.`,
+      };
+    case "last-month":
+      return {
+        label: "Falta menos de um mês. Guarde",
+        value: formatMoney(plan.remainingCents),
+        detail: `É o que falta para alcançar sua meta até ${deadline}.`,
+      };
+    case "active":
+      return {
+        label: "Guarde por mês",
+        value: formatMoney(plan.monthlyCents),
+        detail: `${plan.months === 1 ? "Durante 1 mês" : `Durante ${plan.months} meses`}, para alcançar sua meta até ${deadline}.`,
+      };
+  }
+}

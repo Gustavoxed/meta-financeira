@@ -10,6 +10,19 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 
 Next.js, TypeScript, Tailwind CSS e Supabase, com publicação na Vercel.
 
+## Origem das visitas
+
+A página inicial guarda os parâmetros UTM do link, por exemplo:
+
+```text
+https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=ano-novo
+```
+
+- Recarregar a página não conta outra visita. Uma nova visita começa depois de 30 minutos sem acesso à página inicial ou quando a pessoa chega por outro link de campanha.
+- Quem volta sem UTM mantém a última origem até cadastrar uma meta.
+- A visita é marcada como convertida pelo banco, no momento em que a meta é salva.
+- Nenhum dado pessoal é guardado na visita.
+
 ## Como rodar
 
 É preciso ter o Node.js instalado e um projeto no Supabase.
