@@ -26,7 +26,7 @@ const EXAMPLE_GOAL = {
 };
 
 const CTA =
-  "inline-block rounded-md bg-brand-deep px-6 py-3.5 font-semibold text-white hover:bg-brand";
+  "inline-block rounded-md bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark";
 
 export default function Home() {
   const plan = calculatePlan({ ...EXAMPLE_GOAL, today: EXAMPLE_TODAY });
@@ -34,20 +34,20 @@ export default function Home() {
     <main className="flex-1">
       <VisitTracker />
 
-      <div className="bg-mint-soft pb-48 text-brand-deep sm:pb-56">
+      <div className="bg-ink pb-48 text-white sm:pb-56">
         <div className="mx-auto max-w-4xl px-6 pt-14 sm:pt-20">
           <h1 className="max-w-3xl font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
-            <span className="block">Sua meta tem data.</span> Quanto guardar por
-            mês?
+            Sua meta tem data.{" "}
+            <span className="block text-accent">Quanto guardar por mês?</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg">
+          <p className="mt-6 max-w-xl text-lg text-on-ink">
             Diga quanto quer juntar e até quando. A gente faz a conta e refaz a
             cada aporte.
           </p>
           <Link href="/metas" className={`mt-8 ${CTA}`}>
             Criar minha meta
           </Link>
-          <p className="mt-3 text-sm">Grátis e sem cadastro.</p>
+          <p className="mt-3 text-sm text-on-ink">Grátis e sem cadastro.</p>
         </div>
       </div>
 

@@ -2,17 +2,17 @@
 
 @theme inline {
   --color-background: #ffffff;
-  --color-surface: #f1f6f3;
-  --color-foreground: #17231d;
-  --color-muted: #55635b;
-  --color-line: #d9e2dc;
-  --color-control: #7c8b82;
-  --color-brand: #0b7a4b;
-  --color-brand-dark: #086039;
-  --color-brand-deep: #0c3b29;
-  --color-on-deep: #c3dccf;
-  --color-mint: #6fd3a3;
-  --color-mint-soft: #bdebd2;
+  --color-surface: #f1f4f9;
+  --color-foreground: #171717;
+  --color-muted: #5b656e;
+  --color-line: #dee3e9;
+  --color-control: #7d8791;
+  --color-brand: #1a47f7;
+  --color-brand-dark: #1236c4;
+  --color-on-brand: #dfe6ff;
+  --color-accent: #62d6ff;
+  --color-ink: #0b0d12;
+  --color-on-ink: #c5ccd6;
   --color-danger: #b42318;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
   --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
@@ -25,4 +25,8 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+.bg-ink :focus-visible {
+  outline-color: var(--color-accent);
 }

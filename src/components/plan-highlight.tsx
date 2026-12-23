@@ -16,14 +16,14 @@ export function PlanHighlight({ plan, goal }: PlanHighlightProps) {
   return (
     <section
       aria-label="Seu plano"
-      className="grid gap-8 rounded-lg bg-brand-deep p-6 text-white sm:p-8 md:grid-cols-[3fr_2fr] md:items-end"
+      className="grid gap-8 rounded-lg bg-brand p-6 text-white sm:p-8 md:grid-cols-[3fr_2fr] md:items-end"
     >
       <div>
-        <p className="text-on-deep">{label}</p>
+        <p className="text-on-brand">{label}</p>
         <p className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
           {value}
         </p>
-        <p className="mt-3 max-w-xl text-on-deep">{detail}</p>
+        <p className="mt-3 max-w-xl text-on-brand">{detail}</p>
       </div>
       <Progress goal={goal} />
     </section>
@@ -35,7 +35,7 @@ function Progress({ goal }: { goal: GoalSummary }) {
   const text = formatPercent(goal.savedCents, goal.targetCents);
   return (
     <div>
-      <p className="text-on-deep">Você já alcançou</p>
+      <p className="text-on-brand">Você já alcançou</p>
       <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums">
         {text}
       </p>
@@ -46,10 +46,10 @@ function Progress({ goal }: { goal: GoalSummary }) {
         aria-valuemax={100}
         aria-valuenow={percent}
         aria-valuetext={`${text}: ${formatMoney(goal.savedCents)} de ${formatMoney(goal.targetCents)}`}
-        className="mt-3 h-3 overflow-hidden rounded-full bg-white/20"
+        className="mt-3 h-3 overflow-hidden rounded-full bg-black/30"
       >
         <div
-          className="h-full rounded-full bg-mint transition-[width] duration-500 motion-reduce:transition-none"
+          className="h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none"
           style={{ width: `${percent}%` }}
         />
       </div>

@@ -26,15 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <header className="border-b border-line">
+        <header className="bg-ink text-white">
           <nav
             aria-label="Principal"
             className="mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-4"
           >
-            <Link href="/" className="font-display text-lg font-bold text-brand">
+            <Link href="/" className="font-display text-lg font-bold">
               Meta Financeira
             </Link>
-            <Link href="/metas" className="font-medium hover:text-brand">
+            <Link href="/metas" className="font-medium hover:text-accent">
               Minhas metas
             </Link>
           </nav>
