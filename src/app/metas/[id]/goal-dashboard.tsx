@@ -7,8 +7,11 @@ import { formatDate, today } from "@/lib/dates";
 import { deleteGoal, getGoal, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
 import { calculatePlan, type Plan } from "@/lib/plan";
+import { formatPercent, progressPercent } from "@/lib/progress";
 import { useLoad } from "@/lib/use-load";
 import { LoadError } from "../load-error";
+import { DepositsChart } from "./deposits-chart";
+import { EvolutionChart } from "./evolution-chart";
 import { TransactionForm } from "./transaction-form";
 import { TransactionHistory } from "./transaction-history";
 
@@ -63,6 +66,16 @@ export function GoalDashboard({ id }: { id: string }) {
         />
         <Figure label="Objetivo" cents={goal.targetCents} />
       </dl>
+      {goal.transactions.length > 0 && (
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
+          <EvolutionChart
+            transactions={goal.transactions}
+            targetCents={goal.targetCents}
+            today={today()}
+          />
+          <DepositsChart transactions={goal.transactions} today={today()} />
+        </div>
+      )}
       <div className="mt-10 grid items-start gap-10 md:grid-cols-[20rem_1fr]">
         <TransactionForm
           goalId={goal.id}
@@ -95,14 +108,44 @@ function PlanHighlight({ plan, goal }: { plan: Plan; goal: Goal }) {
   return (
     <section
       aria-label="Seu plano"
-      className="mt-8 rounded-lg bg-brand-deep p-6 text-white sm:p-8"
+      className="mt-8 grid gap-8 rounded-lg bg-brand-deep p-6 text-white sm:p-8 md:grid-cols-[3fr_2fr] md:items-end"
     >
-      <p className="text-on-deep">{label}</p>
-      <p className="mt-1 text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
-        {value}
-      </p>
-      <p className="mt-3 max-w-xl text-on-deep">{detail}</p>
+      <div>
+        <p className="text-on-deep">{label}</p>
+        <p className="mt-1 text-4xl font-bold tracking-tight tabular-nums wrap-anywhere sm:text-5xl">
+          {value}
+        </p>
+        <p className="mt-3 max-w-xl text-on-deep">{detail}</p>
+      </div>
+      <Progress goal={goal} />
     </section>
+  );
+}
+
+function Progress({ goal }: { goal: Goal }) {
+  const percent = progressPercent(goal.savedCents, goal.targetCents);
+  const text = formatPercent(goal.savedCents, goal.targetCents);
+  return (
+    <div>
+      <p className="text-on-deep">Você já alcançou</p>
+      <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+        {text}
+      </p>
+      <div
+        role="progressbar"
+        aria-label="Progresso da meta"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        aria-valuetext={`${text}: ${formatMoney(goal.savedCents)} de ${formatMoney(goal.targetCents)}`}
+        className="mt-3 h-3 overflow-hidden rounded-full bg-white/20"
+      >
+        <div
+          className="h-full rounded-full bg-mint transition-[width] duration-500 motion-reduce:transition-none"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
   );
 }
 

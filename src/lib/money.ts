@@ -29,6 +29,19 @@ export function parseMoney(text: string): number | null {
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
 }
 
+const compactCurrency = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  notation: "compact",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
 export function formatMoney(cents: number): string {
   return currency.format(cents / 100);
+}
+
+/** Formato curto para eixos de gráficos, como "R$ 15 mil". */
+export function formatMoneyShort(cents: number): string {
+  return compactCurrency.format(cents / 100);
 }

@@ -6,6 +6,7 @@ import { formatDate, today } from "@/lib/dates";
 import { listGoals, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
 import { calculatePlan } from "@/lib/plan";
+import { formatPercent } from "@/lib/progress";
 import { useLoad } from "@/lib/use-load";
 import { GoalForm } from "./goal-form";
 import { LoadError } from "./load-error";
@@ -62,6 +63,7 @@ export function GoalsView() {
                 </h2>
                 <p className="font-semibold tabular-nums">{planSummary(goal)}</p>
                 <p className="w-full text-sm text-muted">
+                  {formatPercent(goal.savedCents, goal.targetCents)} de{" "}
                   {formatMoney(goal.targetCents)} até {formatDate(goal.deadline)}
                 </p>
               </Link>
