@@ -1,10 +1,14 @@
 import type { GoalInput } from "./goal-form.ts";
 import { ensureSession, getSupabase } from "./supabase.ts";
+import type { TransactionType } from "./transaction-form.ts";
+import type { Transaction } from "./transactions.ts";
 
-export type Goal = GoalInput & { id: string; savedCents: number };
-
-const COLUMNS =
-  "id, name, target_amount, deadline, transactions(type, amount)";
+export type Goal = GoalInput & {
+  id: string;
+  savedCents: number;
+  /** Da mais recente para a mais antiga. */
+  transactions: Transaction[];
+};
 
 /** Código do Postgres para um id que não está no formato esperado. */
 const INVALID_ID = "22P02";
@@ -14,7 +18,12 @@ type GoalRow = {
   name: string;
   target_amount: number;
   deadline: string;
-  transactions: { type: "deposit" | "withdrawal"; amount: number }[];
+  transactions: {
+    id: string;
+    type: TransactionType;
+    amount: number;
+    occurred_on: string;
+  }[];
 };
 
 function toCents(amount: number): number {
@@ -22,17 +31,34 @@ function toCents(amount: number): number {
 }
 
 function toGoal(row: GoalRow): Goal {
+  const transactions = row.transactions.map((transaction) => ({
+    id: transaction.id,
+    type: transaction.type,
+    cents: toCents(transaction.amount),
+    date: transaction.occurred_on,
+  }));
   return {
     id: row.id,
     name: row.name,
     targetCents: toCents(row.target_amount),
     deadline: row.deadline,
-    savedCents: row.transactions.reduce(
-      (total, { type, amount }) =>
-        total + (type === "deposit" ? toCents(amount) : -toCents(amount)),
+    savedCents: transactions.reduce(
+      (total, { type, cents }) => total + (type === "deposit" ? cents : -cents),
       0,
     ),
+    transactions,
   };
+}
+
+function selectGoals() {
+  const newestFirst = { referencedTable: "transactions", ascending: false };
+  return getSupabase()
+    .from("goals")
+    .select(
+      "id, name, target_amount, deadline, transactions(id, type, amount, occurred_on)",
+    )
+    .order("occurred_on", newestFirst)
+    .order("created_at", newestFirst);
 }
 
 async function hasSession(): Promise<boolean> {
@@ -45,9 +71,7 @@ async function hasSession(): Promise<boolean> {
 export async function listGoals(): Promise<Goal[]> {
   if (!(await hasSession())) return [];
 
-  const { data, error } = await getSupabase()
-    .from("goals")
-    .select(COLUMNS)
+  const { data, error } = await selectGoals()
     .order("created_at", { ascending: false })
     .overrideTypes<GoalRow[], { merge: false }>();
   if (error) throw error;
@@ -58,9 +82,7 @@ export async function listGoals(): Promise<Goal[]> {
 export async function getGoal(id: string): Promise<Goal | null> {
   if (!(await hasSession())) return null;
 
-  const { data, error } = await getSupabase()
-    .from("goals")
-    .select(COLUMNS)
+  const { data, error } = await selectGoals()
     .eq("id", id)
     .maybeSingle()
     .overrideTypes<GoalRow, { merge: false }>();
@@ -84,4 +106,10 @@ export async function createGoal(input: GoalInput): Promise<string> {
     .overrideTypes<{ id: string }, { merge: false }>();
   if (error) throw error;
   return data.id;
+}
+
+/** Exclui a meta. O banco exclui junto as movimentações dela. */
+export async function deleteGoal(id: string): Promise<void> {
+  const { error } = await getSupabase().from("goals").delete().eq("id", id);
+  if (error) throw error;
 }

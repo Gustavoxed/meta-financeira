@@ -6,7 +6,9 @@ export type LoadState<T> =
   | { status: "ready"; data: T };
 
 /**
- * Carrega dados ao exibir a tela e permite tentar de novo se falhar.
+ * Carrega dados ao exibir a tela.
+ * `retry` tenta de novo depois de uma falha; `refresh` atualiza os dados sem
+ * esconder os que já estão na tela.
  * `load` precisa ser estável entre renderizações.
  */
 export function useLoad<T>(load: () => Promise<T>) {
@@ -24,10 +26,11 @@ export function useLoad<T>(load: () => Promise<T>) {
     };
   }, [load, attempt]);
 
+  const refresh = useCallback(() => setAttempt((current) => current + 1), []);
   const retry = useCallback(() => {
     setState({ status: "loading" });
-    setAttempt((current) => current + 1);
-  }, []);
+    refresh();
+  }, [refresh]);
 
-  return { state, retry };
+  return { state, retry, refresh };
 }
