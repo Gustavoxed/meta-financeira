@@ -21,19 +21,30 @@ export function AccountNav() {
     };
   }, [id]);
 
+  const goalsLink = (
+    <Link href="/metas" className={LINK}>
+      Minhas metas
+    </Link>
+  );
+
   if (account.status !== "member") {
     return (
-      <Link
-        href="/entrar"
-        className={`${LINK} ${account.status === "loading" ? "invisible" : ""}`}
-      >
-        Entrar
-      </Link>
+      <>
+        {/* Quem cadastrou uma meta sem conta precisa conseguir voltar a ela. */}
+        {account.status === "guest" && account.hasSession && goalsLink}
+        <Link
+          href="/entrar"
+          className={`${LINK} ${account.status === "loading" ? "invisible" : ""}`}
+        >
+          Entrar
+        </Link>
+      </>
     );
   }
 
   return (
     <>
+      {goalsLink}
       {adminId === id && (
         <Link href="/resultados" className={LINK}>
           Resultados

@@ -4,8 +4,8 @@ import { createTemporaryClient, getSupabase } from "./supabase.ts";
 
 export type Account =
   | { status: "loading" }
-  /** Sem conta. Pode ter uma sessão anônima com metas neste navegador. */
-  | { status: "guest" }
+  /** Sem conta. A sessão anônima só existe depois da primeira meta. */
+  | { status: "guest"; hasSession: boolean }
   | { status: "member"; id: string; email: string };
 
 /** Acompanha quem está usando o site, inclusive ao entrar ou sair. */
@@ -18,7 +18,7 @@ export function useAccount(): Account {
       setAccount(
         user && !user.is_anonymous
           ? { status: "member", id: user.id, email: user.email ?? "" }
-          : { status: "guest" },
+          : { status: "guest", hasSession: user !== undefined },
       );
     });
     return () => data.subscription.unsubscribe();

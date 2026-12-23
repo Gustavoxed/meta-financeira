@@ -43,12 +43,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Meta Financeira
             </Link>
             <div className="flex items-center gap-5">
-              <Link
-                href="/metas"
-                className="font-medium transition-colors hover:text-accent"
-              >
-                Minhas metas
-              </Link>
               <AccountNav />
             </div>
           </nav>
