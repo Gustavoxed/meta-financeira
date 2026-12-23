@@ -4,41 +4,33 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 
 **Acesse:** [meta-financeira-bice.vercel.app](https://meta-financeira-bice.vercel.app)
 
-> Em construção. O andamento está nas [atividades do projeto](https://github.com/Gustavoxed/meta-financeira/issues).
+![Página inicial com um exemplo do painel da meta](docs/painel.jpg)
+
+## O que dá para fazer
+
+- **Cadastrar metas** com valor objetivo e data limite, sem precisar criar conta.
+- **Ver quanto guardar por mês.** O valor é refeito a cada movimentação.
+- **Registrar aportes e retiradas**, com histórico, data e horário.
+- **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.
+- **Criar uma conta** para abrir as metas em qualquer aparelho.
+- **Medir a divulgação.** O site guarda os parâmetros UTM do link e mostra quantas visitas viraram meta cadastrada.
 
 ## Tecnologias
 
-Next.js, TypeScript, Tailwind CSS e Supabase, com publicação na Vercel.
+- [Next.js](https://nextjs.org) e TypeScript
+- [Supabase](https://supabase.com): banco de dados Postgres e contas
+- [Tailwind CSS](https://tailwindcss.com)
+- [Vercel](https://vercel.com): publicação automática a cada mudança na `main`
 
-## Origem das visitas
-
-A página inicial guarda os parâmetros UTM do link, por exemplo:
-
-```text
-https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=ano-novo
-```
-
-- Recarregar a página não conta outra visita. Uma nova visita começa depois de 30 minutos sem acesso à página inicial ou quando a pessoa chega por outro link de campanha.
-- Quem volta sem UTM mantém a última origem até cadastrar uma meta.
-- A visita é marcada como convertida pelo banco, no momento em que a meta é salva.
-- Nenhum dado pessoal é guardado na visita.
-
-A página inicial mostra quantas visitas viraram meta. O detalhe por campanha fica em `/resultados`, só para contas de admin. As visitas individuais não podem ser lidas pelo site: o banco só entrega os totais.
-
-## Contas
-
-- A primeira meta não exige conta. O site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
-- Quem entra em uma conta existente leva junto as metas cadastradas no navegador.
-- Só o banco define quem é admin, e é ele que recusa os resultados por campanha para as outras contas.
-- No Supabase, em Authentication, deixe ligada a opção "Allow anonymous sign-ins" e desligada a "Confirm email".
+Os gráficos são feitos em SVG, sem biblioteca adicional.
 
 ## Como rodar
 
-É preciso ter o Node.js instalado e um projeto no Supabase.
+É preciso ter o Node.js 22.18 ou mais recente e um projeto no Supabase.
 
-1. No Supabase, ative **Allow anonymous sign-ins** nas configurações de autenticação.
-2. No SQL Editor, execute os arquivos de `supabase/migrations` em ordem.
-3. Copie `.env.example` para `.env.local` e preencha a URL e a chave pública (*publishable key*) do projeto.
+1. No Supabase, em **Authentication**, ligue **Allow anonymous sign-ins** e desligue **Confirm email**.
+2. No **SQL Editor**, execute os arquivos de `supabase/migrations`, em ordem e uma vez cada.
+3. Copie `.env.example` para `.env.local` e preencha a URL e a chave pública (*publishable key*) do projeto. A chave secreta não é usada.
 4. Instale as dependências e inicie o site:
 
 ```bash
@@ -48,4 +40,69 @@ npm run dev
 
 Depois, abra [http://localhost:3000](http://localhost:3000).
 
-Para rodar os testes automáticos, use `npm test` (Node.js 22.18 ou mais recente).
+Para ver os resultados por campanha, crie uma conta pelo site e torne-a admin no SQL Editor:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'email-da-conta';
+```
+
+### Verificações
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+O GitHub executa as três a cada proposta de mudança.
+
+## Decisões
+
+### Cálculo mensal
+
+- O valor por mês é o que falta dividido pelos meses até o prazo. Os dias que sobram contam como mais um mês.
+- O resultado é arredondado para cima, para a meta não terminar com centavos a menos.
+- Os valores são tratados em centavos inteiros, para evitar erros de arredondamento.
+- O cálculo tem mensagens próprias para meta atingida, prazo vencido e último mês.
+
+### Segurança dos dados
+
+- O navegador fala direto com o Supabase, e quem protege os dados é o banco: com Row Level Security, cada pessoa só lê e altera as próprias metas.
+- O banco também recusa uma retirada maior que o saldo, mesmo em pedidos simultâneos.
+- Nenhuma chave secreta é usada no projeto nem guardada no repositório.
+
+### Conta só depois da primeira meta
+
+- Exigir cadastro logo na entrada afastaria quem só quer experimentar. Por isso, o site cria uma sessão anônima, que vira a conta quando a pessoa se cadastra.
+- Quem entra em uma conta existente leva junto as metas cadastradas no navegador.
+
+### Visitas e campanhas
+
+Exemplo de link com a origem da divulgação:
+
+```text
+https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=ano-novo
+```
+
+- Recarregar a página não conta outra visita. Uma nova começa depois de 30 minutos sem acesso à página inicial ou quando a pessoa chega por outro link de campanha.
+- Quem volta sem UTM mantém a última origem até cadastrar uma meta.
+- O banco marca a visita como convertida quando a meta é salva. Cada visita conta uma vez, mesmo com várias metas.
+- Nenhum dado pessoal é guardado na visita, e o site só recebe os totais.
+- O total aparece na página inicial. O detalhe por campanha fica em `/resultados`, e o banco só o entrega a contas de admin.
+
+## Limitações conhecidas
+
+- Não há confirmação de e-mail nem recuperação de senha, porque dependem de um serviço de envio de e-mails.
+- Quem usa o site sem conta perde o acesso às metas se limpar os dados do navegador.
+
+## Organização
+
+```text
+src/app         páginas
+src/components  partes de tela reutilizadas
+src/lib         regras, cálculos e acesso ao banco, com testes
+supabase        estrutura e permissões do banco
+```
+
+O trabalho foi dividido em [atividades](https://github.com/Gustavoxed/meta-financeira/issues?q=is%3Aissue), cada uma com seus critérios de aceite e entregue em uma [proposta de mudança](https://github.com/Gustavoxed/meta-financeira/pulls?q=is%3Apr) própria.

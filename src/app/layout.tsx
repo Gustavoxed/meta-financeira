@@ -15,10 +15,15 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
+const title = "Meta Financeira";
+const description =
+  "Descubra quanto guardar por mês para alcançar seu objetivo e acompanhe seu progresso.";
+
 export const metadata: Metadata = {
-  title: "Meta Financeira",
-  description:
-    "Descubra quanto guardar por mês para alcançar seu objetivo e acompanhe seu progresso.",
+  title,
+  description,
+  // Texto que aparece ao compartilhar o link em redes sociais e mensagens.
+  openGraph: { title, description, type: "website", locale: "pt_BR" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

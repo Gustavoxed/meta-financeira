@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
+// Proteções básicas do navegador, como impedir que outro site exiba este dentro dele.
+const securityHeaders = [
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
