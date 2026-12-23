@@ -75,10 +75,17 @@ export async function getVisitTotals(): Promise<ConversionTotals> {
   return data as ConversionTotals;
 }
 
-/** Totais por origem, da que tem mais visitas para a que tem menos. */
-export async function getCampaignTotals(): Promise<CampaignTotals[]> {
+/** Código do Postgres para falta de permissão. */
+const FORBIDDEN = "42501";
+
+/**
+ * Totais por origem, da que tem mais visitas para a que tem menos.
+ * Retorna null se a pessoa não é admin.
+ */
+export async function getCampaignTotals(): Promise<CampaignTotals[] | null> {
   await waitForVisit();
   const { data, error } = await getSupabase().rpc("campaign_totals");
+  if (error?.code === FORBIDDEN) return null;
   if (error) throw error;
   return data as CampaignTotals[];
 }

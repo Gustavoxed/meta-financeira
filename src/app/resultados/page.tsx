@@ -3,7 +3,7 @@ import { ResultsView } from "./results-view";
 
 export const metadata: Metadata = {
   title: "Resultados | Meta Financeira",
-  description: "Quantas visitas ao site viraram meta cadastrada.",
+  robots: { index: false },
 };
 
 export default function ResultsPage() {

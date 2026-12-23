@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import Link from "next/link";
+import { AccountNav } from "@/components/account-nav";
 import { ClickEffect } from "@/components/click-effect";
 import "./globals.css";
 
@@ -31,14 +32,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="bg-ink text-white">
           <nav
             aria-label="Principal"
-            className="mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-4"
+            className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-6 py-4"
           >
             <Link href="/" className="font-display text-lg font-bold">
               Meta Financeira
             </Link>
-            <Link href="/metas" className="font-medium transition-colors hover:text-accent">
-              Minhas metas
-            </Link>
+            <div className="flex items-center gap-5">
+              <Link
+                href="/metas"
+                className="font-medium transition-colors hover:text-accent"
+              >
+                Minhas metas
+              </Link>
+              <AccountNav />
+            </div>
           </nav>
         </header>
         {children}

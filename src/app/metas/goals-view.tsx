@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AccountInvite } from "@/components/account-invite";
 import { LoadError } from "@/components/load-error";
 import { formatDate, today } from "@/lib/dates";
 import { listGoals, type Goal } from "@/lib/goals";
@@ -45,44 +46,47 @@ export function GoalsView() {
 
   const goals = state.data;
   return (
-    <div className="mt-8 grid items-start gap-10 md:grid-cols-[1fr_20rem]">
-      {goals.length === 0 ? (
-        <p className="text-muted">
-          Você ainda não tem metas. Preencha o formulário para criar a primeira.
-        </p>
-      ) : (
-        <ul className="divide-y divide-line border-y border-line">
-          {goals.map((goal) => (
-            <li key={goal.id}>
-              <Link
-                href={`/metas/${goal.id}`}
-                className="group -mx-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-md px-3 py-4 transition-colors hover:bg-surface active:bg-line"
-              >
-                <h2 className="min-w-0 font-semibold wrap-anywhere transition-colors group-hover:text-brand">
-                  {goal.name}
-                </h2>
-                <p className="font-semibold tabular-nums">{planSummary(goal)}</p>
-                <p className="w-full text-sm text-muted">
-                  {formatPercent(goal.savedCents, goal.targetCents)} de{" "}
-                  {formatMoney(goal.targetCents)} até {formatDate(goal.deadline)}
-                </p>
-                <div
-                  aria-hidden="true"
-                  className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line"
+    <>
+      {goals.length > 0 && <AccountInvite />}
+      <div className="mt-8 grid items-start gap-10 md:grid-cols-[1fr_20rem]">
+        {goals.length === 0 ? (
+          <p className="text-muted">
+            Você ainda não tem metas. Preencha o formulário para criar a primeira.
+          </p>
+        ) : (
+          <ul className="divide-y divide-line border-y border-line">
+            {goals.map((goal) => (
+              <li key={goal.id}>
+                <Link
+                  href={`/metas/${goal.id}`}
+                  className="group -mx-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-md px-3 py-4 transition-colors hover:bg-surface active:bg-line"
                 >
+                  <h2 className="min-w-0 font-semibold wrap-anywhere transition-colors group-hover:text-brand">
+                    {goal.name}
+                  </h2>
+                  <p className="font-semibold tabular-nums">{planSummary(goal)}</p>
+                  <p className="w-full text-sm text-muted">
+                    {formatPercent(goal.savedCents, goal.targetCents)} de{" "}
+                    {formatMoney(goal.targetCents)} até {formatDate(goal.deadline)}
+                  </p>
                   <div
-                    className="h-full origin-left animate-grow-x rounded-full bg-brand"
-                    style={{
-                      width: `${progressPercent(goal.savedCents, goal.targetCents)}%`,
-                    }}
-                  />
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <GoalForm onCreated={(id) => router.push(`/metas/${id}`)} />
-    </div>
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line"
+                  >
+                    <div
+                      className="h-full origin-left animate-grow-x rounded-full bg-brand"
+                      style={{
+                        width: `${progressPercent(goal.savedCents, goal.targetCents)}%`,
+                      }}
+                    />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <GoalForm onCreated={(id) => router.push(`/metas/${id}`)} />
+      </div>
+    </>
   );
 }

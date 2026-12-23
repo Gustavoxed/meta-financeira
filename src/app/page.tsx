@@ -24,7 +24,7 @@ export default function Home() {
           <Link href="/metas" className={`mt-8 ${CTA}`}>
             Criar minha meta
           </Link>
-          <p className="mt-3 text-sm text-on-ink">Grátis e sem cadastro.</p>
+          <p className="mt-3 text-sm text-on-ink">Grátis. Comece sem criar conta.</p>
         </div>
       </div>
 
