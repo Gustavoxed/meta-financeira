@@ -1,7 +1,23 @@
-import { ConversionSummary } from "@/components/conversion-summary";
 import { ExamplePanel } from "@/components/example-panel";
 import { StartLink } from "@/components/start-link";
 import { VisitTracker } from "@/components/visit-tracker";
+
+const QUESTIONS = [
+  {
+    question: "O dinheiro fica no site?",
+    answer:
+      "Não. Ele continua onde você já guarda. O site só faz as contas com os valores que você registra.",
+  },
+  {
+    question: "Dá para mudar a meta depois?",
+    answer:
+      "Sim. Você pode trocar o nome, o valor e o prazo quando quiser, sem perder o histórico.",
+  },
+  {
+    question: "Outras pessoas veem minhas metas?",
+    answer: "Não. Cada conta só tem acesso às próprias metas e movimentações.",
+  },
+];
 
 export default function Home() {
   return (
@@ -38,7 +54,27 @@ export default function Home() {
         <StartLink>Começar agora</StartLink>
       </section>
 
-      <ConversionSummary />
+      <section
+        aria-labelledby="questions-title"
+        className="border-t border-line bg-surface"
+      >
+        <div className="mx-auto max-w-4xl px-6 py-14">
+          <h2
+            id="questions-title"
+            className="font-display text-2xl font-bold tracking-tight"
+          >
+            Antes de começar
+          </h2>
+          <dl className="mt-6 grid gap-8 md:grid-cols-3">
+            {QUESTIONS.map(({ question, answer }) => (
+              <div key={question}>
+                <dt className="font-semibold">{question}</dt>
+                <dd className="mt-2 text-muted">{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </main>
   );
 }

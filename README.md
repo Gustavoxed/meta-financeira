@@ -99,7 +99,7 @@ https://meta-financeira-bice.vercel.app/?utm_source=instagram&utm_medium=social&
 - Quem volta sem UTM mantém a última origem até cadastrar uma meta.
 - O banco marca a visita como convertida quando a meta é salva. Cada visita conta uma vez, mesmo com várias metas.
 - Nenhum dado pessoal é guardado na visita, e o site só recebe os totais.
-- O total aparece na página inicial. O detalhe por campanha fica em `/resultados`, e o banco só o entrega a contas de admin.
+- Quantas visitas viraram meta, no total e por campanha, aparece em `/resultados`, uma página para contas de admin. O detalhe por campanha é protegido pelo próprio banco.
 
 ## Limitações conhecidas
 
