@@ -8,11 +8,16 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 
 ## Tecnologias
 
-Next.js, TypeScript e Tailwind CSS, com publicação na Vercel.
+Next.js, TypeScript, Tailwind CSS e Supabase, com publicação na Vercel.
 
 ## Como rodar
 
-É preciso ter o Node.js instalado.
+É preciso ter o Node.js instalado e um projeto no Supabase.
+
+1. No Supabase, ative **Allow anonymous sign-ins** nas configurações de autenticação.
+2. No SQL Editor, execute os arquivos de `supabase/migrations` em ordem.
+3. Copie `.env.example` para `.env.local` e preencha a URL e a chave pública (*publishable key*) do projeto.
+4. Instale as dependências e inicie o site:
 
 ```bash
 npm install
