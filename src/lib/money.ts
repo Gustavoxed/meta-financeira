@@ -41,6 +41,13 @@ export function formatMoney(cents: number): string {
   return currency.format(cents / 100);
 }
 
+const decimal = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2 });
+
+/** Formato para preencher campos de valor, como "5.000,00". */
+export function formatMoneyInput(cents: number): string {
+  return decimal.format(cents / 100);
+}
+
 /** Formato curto para eixos de gráficos, como "R$ 15 mil". */
 export function formatMoneyShort(cents: number): string {
   return compactCurrency.format(cents / 100);

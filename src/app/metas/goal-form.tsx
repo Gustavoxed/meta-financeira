@@ -1,13 +1,22 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { Field } from "@/components/field";
 import { useAccount } from "@/lib/account";
 import { today } from "@/lib/dates";
 import { validateGoal, type GoalErrors, type GoalFields } from "@/lib/goal-form";
-import { createGoal } from "@/lib/goals";
+import { createGoal, updateGoal, type Goal } from "@/lib/goals";
+import { formatMoneyInput } from "@/lib/money";
 
-export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
+type GoalFormProps = {
+  /** Meta a editar. Sem ela, o formulário cria uma nova. */
+  goal?: Goal;
+  onSaved: (id: string) => void;
+  onCancel?: () => void;
+};
+
+export function GoalForm({ goal, onSaved, onCancel }: GoalFormProps) {
+  const titleId = useId();
   const account = useAccount();
   const [errors, setErrors] = useState<GoalErrors>({});
   const [saving, setSaving] = useState(false);
@@ -26,7 +35,7 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
     };
 
     setFailed(false);
-    const result = validateGoal(fields, today());
+    const result = validateGoal(fields, today(), goal?.deadline);
     if (!result.ok) {
       setErrors(result.errors);
       const firstInvalid = (["name", "target", "deadline"] as const).find(
@@ -41,9 +50,14 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
     setErrors({});
     setSaving(true);
     try {
-      const id = await createGoal(result.goal);
-      form.reset();
-      onCreated(id);
+      if (goal) {
+        await updateGoal(goal.id, result.goal);
+        onSaved(goal.id);
+      } else {
+        const id = await createGoal(result.goal);
+        form.reset();
+        onSaved(id);
+      }
     } catch {
       setFailed(true);
     } finally {
@@ -55,14 +69,16 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
     <form
       noValidate
       onSubmit={handleSubmit}
-      aria-labelledby="new-goal-title"
+      aria-labelledby={titleId}
       className="grid gap-4 rounded-lg bg-surface p-5"
     >
-      <h2 id="new-goal-title" className="text-lg font-semibold">
-        Nova meta
+      <h2 id={titleId} className="text-lg font-semibold">
+        {goal ? "Editar meta" : "Nova meta"}
       </h2>
       <Field
         name="name"
+        defaultValue={goal?.name}
+        autoFocus={goal !== undefined}
         label="Nome da meta"
         placeholder="Viagem"
         autoComplete="off"
@@ -70,6 +86,7 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
       />
       <Field
         name="target"
+        defaultValue={goal && formatMoneyInput(goal.targetCents)}
         label="Quanto quer juntar (R$)"
         placeholder="5.000,00"
         inputMode="decimal"
@@ -78,6 +95,7 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
       />
       <Field
         name="deadline"
+        defaultValue={goal?.deadline}
         label="Até quando"
         type="date"
         error={errors.deadline}
@@ -87,12 +105,22 @@ export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
         disabled={saving}
         className="btn h-11 rounded-md bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
       >
-        {saving ? "Salvando…" : "Criar meta"}
+        {saving ? "Salvando…" : goal ? "Salvar alterações" : "Criar meta"}
       </button>
+      {onCancel && (
+        <button
+          type="button"
+          disabled={saving}
+          onClick={onCancel}
+          className="justify-self-center py-1 font-medium underline underline-offset-4 disabled:opacity-60"
+        >
+          Cancelar
+        </button>
+      )}
       <p role="alert" className="text-sm text-danger empty:hidden">
         {failed && "Não foi possível salvar a meta. Tente de novo."}
       </p>
-      {account.status === "guest" && (
+      {!goal && account.status === "guest" && (
         <p className="text-sm text-muted">
           Sem conta, suas metas ficam só neste navegador.
         </p>

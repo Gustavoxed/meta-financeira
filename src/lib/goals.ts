@@ -112,6 +112,22 @@ export async function createGoal(input: GoalInput): Promise<string> {
   return data.id;
 }
 
+/** Altera a meta. As movimentações dela continuam iguais. */
+export async function updateGoal(id: string, input: GoalInput): Promise<void> {
+  // `single` transforma em erro o caso de nenhuma meta ter sido alterada.
+  const { error } = await getSupabase()
+    .from("goals")
+    .update({
+      name: input.name,
+      target_amount: input.targetCents / 100,
+      deadline: input.deadline,
+    })
+    .eq("id", id)
+    .select("id")
+    .single();
+  if (error) throw error;
+}
+
 /** Exclui a meta. O banco exclui junto as movimentações dela. */
 export async function deleteGoal(id: string): Promise<void> {
   const { error } = await getSupabase().from("goals").delete().eq("id", id);

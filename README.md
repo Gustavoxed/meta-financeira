@@ -9,6 +9,7 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 ## O que dá para fazer
 
 - **Cadastrar metas** com valor objetivo e data limite.
+- **Editar a meta** sem perder o histórico de movimentações.
 - **Ver quanto guardar por mês.** O valor é refeito a cada movimentação.
 - **Registrar aportes e retiradas**, com histórico, data e horário.
 - **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.

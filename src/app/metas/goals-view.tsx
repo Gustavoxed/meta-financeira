@@ -93,7 +93,7 @@ export function GoalsView() {
             ))}
           </ul>
         )}
-        <GoalForm onCreated={(id) => router.push(`/metas/${id}`)} />
+        <GoalForm onSaved={(id) => router.push(`/metas/${id}`)} />
       </div>
     </>
   );

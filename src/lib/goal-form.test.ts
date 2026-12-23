@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatDate, isValidDate, today } from "./dates.ts";
 import { validateGoal, type GoalFields } from "./goal-form.ts";
-import { formatMoney, parseMoney } from "./money.ts";
+import { MAX_CENTS, formatMoney, formatMoneyInput, parseMoney } from "./money.ts";
 
 const TODAY = "2026-12-23";
 const valid: GoalFields = {
@@ -39,6 +39,13 @@ test("formata valores em reais", () => {
   assert.equal(formatMoney(500050).replace(/\s/g, " "), "R$ 5.000,50");
 });
 
+test("preenche o campo com um valor que pode ser lido de volta", () => {
+  assert.equal(formatMoneyInput(500050), "5.000,50");
+  for (const cents of [1, 29, 100, 99999, 500000, 123456789, MAX_CENTS]) {
+    assert.equal(parseMoney(formatMoneyInput(cents)), cents);
+  }
+});
+
 test("trata datas sem mudar o dia", () => {
   assert.equal(today(new Date(2026, 11, 23, 23, 59)), "2026-12-23");
   assert.equal(formatDate("2027-12-01"), "01/12/2027");
@@ -64,4 +71,10 @@ test("recusa campos inválidos", () => {
   assert.ok(errorsOf({ deadline: "2020-01-01" }).deadline);
   assert.ok(errorsOf({ deadline: TODAY }).deadline);
   assert.deepEqual(errorsOf({ deadline: "2026-12-24" }), {});
+});
+
+test("na edição, aceita manter um prazo que já passou", () => {
+  const expired = { ...valid, deadline: "2026-12-01" };
+  assert.equal(validateGoal(expired, TODAY, "2026-12-01").ok, true);
+  assert.equal(validateGoal(expired, TODAY, "2026-11-30").ok, false);
 });

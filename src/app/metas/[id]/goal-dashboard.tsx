@@ -10,10 +10,11 @@ import { DepositsChart } from "@/components/deposits-chart";
 import { EvolutionChart } from "@/components/evolution-chart";
 import { LoadError } from "@/components/load-error";
 import { PlanHighlight } from "@/components/plan-highlight";
-import { formatDate, today } from "@/lib/dates";
+import { today } from "@/lib/dates";
 import { deleteGoal, getGoal } from "@/lib/goals";
 import { calculatePlan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
+import { GoalHeader } from "./goal-header";
 import { TransactionForm } from "./transaction-form";
 import { TransactionHistory } from "./transaction-history";
 
@@ -60,12 +61,7 @@ export function GoalDashboard({ id }: { id: string }) {
   const plan = calculatePlan({ ...goal, today: today() });
   return (
     <>
-      <header className="mt-4 mb-8">
-        <h1 className="font-display text-3xl font-bold tracking-tight wrap-anywhere">
-          {goal.name}
-        </h1>
-        <p className="mt-1 text-muted">Prazo: {formatDate(goal.deadline)}</p>
-      </header>
+      <GoalHeader goal={goal} onSaved={refresh} />
       <PlanHighlight plan={plan} goal={goal} />
       <dl className="mt-6 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
         <Figure label="Guardado" cents={goal.savedCents} />

@@ -16,7 +16,15 @@ type Result =
   | { ok: true; goal: GoalInput }
   | { ok: false; errors: GoalErrors };
 
-export function validateGoal(fields: GoalFields, today: string): Result {
+/**
+ * Confere os campos da meta. Na edição, `currentDeadline` permite manter um
+ * prazo que já passou, para dar para corrigir só o nome ou o valor.
+ */
+export function validateGoal(
+  fields: GoalFields,
+  today: string,
+  currentDeadline?: string,
+): Result {
   const errors: GoalErrors = {};
 
   const name = fields.name.trim();
@@ -39,7 +47,7 @@ export function validateGoal(fields: GoalFields, today: string): Result {
 
   if (!isValidDate(fields.deadline)) {
     errors.deadline = "Informe uma data válida.";
-  } else if (fields.deadline <= today) {
+  } else if (fields.deadline <= today && fields.deadline !== currentDeadline) {
     errors.deadline = "Escolha uma data depois de hoje.";
   }
 
