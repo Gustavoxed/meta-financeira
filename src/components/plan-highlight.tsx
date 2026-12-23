@@ -1,6 +1,7 @@
 import { AnimatedMoney } from "@/components/animated-money";
 import { formatDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
+import type { Pace } from "@/lib/pace";
 import type { Plan } from "@/lib/plan";
 import { formatPercent, progressPercent } from "@/lib/progress";
 
@@ -10,9 +11,9 @@ type GoalSummary = {
   deadline: string;
 };
 
-type PlanHighlightProps = { plan: Plan; goal: GoalSummary };
+type PlanHighlightProps = { plan: Plan; pace: Pace | null; goal: GoalSummary };
 
-export function PlanHighlight({ plan, goal }: PlanHighlightProps) {
+export function PlanHighlight({ plan, pace, goal }: PlanHighlightProps) {
   const { label, value, detail } = describePlan(plan, goal);
   return (
     <section
@@ -25,9 +26,23 @@ export function PlanHighlight({ plan, goal }: PlanHighlightProps) {
           {typeof value === "number" ? <AnimatedMoney cents={value} /> : value}
         </p>
         <p className="mt-3 max-w-xl text-on-brand">{detail}</p>
+        {pace && <PaceNotice pace={pace} />}
       </div>
       <Progress goal={goal} />
     </section>
+  );
+}
+
+function PaceNotice({ pace }: { pace: Pace }) {
+  const { icon, text, detail } = describePace(pace);
+  return (
+    <div className="mt-5">
+      <p className="inline-flex items-baseline gap-2 rounded-md bg-black/30 px-3 py-1.5 font-semibold tabular-nums">
+        <span aria-hidden="true">{icon}</span>
+        {text}
+      </p>
+      {detail && <p className="mt-2 max-w-xl text-sm text-on-brand">{detail}</p>}
+    </div>
   );
 }
 
@@ -56,6 +71,24 @@ function Progress({ goal }: { goal: GoalSummary }) {
       </div>
     </div>
   );
+}
+
+function describePace(pace: Pace) {
+  switch (pace.status) {
+    case "ahead":
+      return {
+        icon: "↑",
+        text: `${formatMoney(pace.differenceCents)} à frente do planejado`,
+      };
+    case "on-track":
+      return { icon: "✓", text: "Em dia com o planejado" };
+    case "behind":
+      return {
+        icon: "↓",
+        text: `${formatMoney(pace.differenceCents)} atrás do planejado`,
+        detail: `O plano era já ter ${formatMoney(pace.expectedCents)}. O valor acima já inclui a diferença.`,
+      };
+  }
 }
 
 function describePlan(plan: Plan, goal: GoalSummary) {

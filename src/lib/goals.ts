@@ -1,3 +1,4 @@
+import { today } from "./dates.ts";
 import type { GoalInput } from "./goal-form.ts";
 import { getSupabase } from "./supabase.ts";
 import type { TransactionType } from "./transaction-form.ts";
@@ -6,6 +7,8 @@ import { currentVisitId, markVisitConverted } from "./visits.ts";
 
 export type Goal = GoalInput & {
   id: string;
+  /** Dia em que a meta foi criada, no formato AAAA-MM-DD. */
+  createdOn: string;
   savedCents: number;
   /** Da mais recente para a mais antiga. */
   transactions: Transaction[];
@@ -19,6 +22,7 @@ type GoalRow = {
   name: string;
   target_amount: number;
   deadline: string;
+  created_at: string;
   transactions: {
     id: string;
     type: TransactionType;
@@ -45,6 +49,7 @@ function toGoal(row: GoalRow): Goal {
     name: row.name,
     targetCents: toCents(row.target_amount),
     deadline: row.deadline,
+    createdOn: today(new Date(row.created_at)),
     savedCents: transactions.reduce(
       (total, { type, cents }) => total + (type === "deposit" ? cents : -cents),
       0,
@@ -58,7 +63,7 @@ function selectGoals() {
   return getSupabase()
     .from("goals")
     .select(
-      "id, name, target_amount, deadline, transactions(id, type, amount, occurred_on, created_at)",
+      "id, name, target_amount, deadline, created_at, transactions(id, type, amount, occurred_on, created_at)",
     )
     .order("occurred_on", newestFirst)
     .order("created_at", newestFirst);

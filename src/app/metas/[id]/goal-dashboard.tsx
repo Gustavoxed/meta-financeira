@@ -12,6 +12,7 @@ import { LoadError } from "@/components/load-error";
 import { PlanHighlight } from "@/components/plan-highlight";
 import { today } from "@/lib/dates";
 import { deleteGoal, getGoal } from "@/lib/goals";
+import { calculatePace } from "@/lib/pace";
 import { calculatePlan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
 import { GoalHeader } from "./goal-header";
@@ -59,10 +60,11 @@ export function GoalDashboard({ id }: { id: string }) {
   }
 
   const plan = calculatePlan({ ...goal, today: today() });
+  const pace = calculatePace({ ...goal, today: today() });
   return (
     <>
       <GoalHeader goal={goal} onSaved={refresh} />
-      <PlanHighlight plan={plan} goal={goal} />
+      <PlanHighlight plan={plan} pace={pace} goal={goal} />
       <dl className="mt-6 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
         <Figure label="Guardado" cents={goal.savedCents} />
         <Figure

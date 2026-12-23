@@ -13,6 +13,7 @@ Aplicação web para acompanhar uma meta financeira: quanto guardar por mês, qu
 - **Ver quanto guardar por mês.** O valor é refeito a cada movimentação.
 - **Registrar aportes e retiradas**, com histórico, data e horário.
 - **Acompanhar a evolução** com indicador de progresso, gráfico do valor guardado e depósitos por dia.
+- **Saber se a meta está em dia**, adiantada ou atrasada em relação ao planejado.
 - **Criar uma conta** com e-mail e senha para abrir as metas em qualquer aparelho.
 - **Medir a divulgação.** O site guarda os parâmetros UTM do link e mostra quantas visitas viraram meta cadastrada.
 
@@ -66,6 +67,12 @@ O GitHub executa as três a cada proposta de mudança.
 - O resultado é arredondado para cima, para a meta não terminar com centavos a menos.
 - Os valores são tratados em centavos inteiros, para evitar erros de arredondamento.
 - O cálculo tem mensagens próprias para meta atingida, prazo vencido e último mês.
+
+### Aviso de ritmo
+
+- O valor guardado é comparado com parcelas mensais iguais, da criação da meta até o prazo.
+- A comparação é por mês completo. Comparar dia a dia acusaria atraso logo na primeira semana de quem guarda uma vez por mês.
+- Ao editar o valor ou o prazo, o planejado é refeito desde a criação da meta.
 
 ### Segurança dos dados
 

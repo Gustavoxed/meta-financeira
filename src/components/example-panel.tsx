@@ -5,12 +5,14 @@ import { DepositsChart } from "@/components/deposits-chart";
 import { EvolutionChart } from "@/components/evolution-chart";
 import { PlanHighlight } from "@/components/plan-highlight";
 import { formatMoneyShort } from "@/lib/money";
+import { calculatePace } from "@/lib/pace";
 import { calculatePlan } from "@/lib/plan";
 import { balanceByDay, balanceOn } from "@/lib/progress";
 import type { TransactionInput } from "@/lib/transaction-form";
 
 // Exemplo com datas fixas, exibido com os mesmos componentes do painel real.
 const TODAY = "2026-12-20";
+const CREATED_ON = "2026-07-10";
 const DEADLINE = "2027-07-20";
 const TARGET_CENTS = 500000;
 const TRANSACTIONS: TransactionInput[] = [
@@ -39,9 +41,11 @@ export function ExamplePanel() {
   const goal = {
     targetCents: TARGET_CENTS,
     savedCents: balanceOn(balanceByDay(transactions), TODAY),
+    createdOn: CREATED_ON,
     deadline: DEADLINE,
   };
   const plan = calculatePlan({ ...goal, today: TODAY });
+  const pace = calculatePace({ ...goal, today: TODAY });
 
   return (
     <figure className="rounded-xl border border-line bg-background p-4 sm:p-6">
@@ -51,7 +55,7 @@ export function ExamplePanel() {
         </span>
         <span className="text-sm text-muted">Exemplo de painel</span>
       </figcaption>
-      <PlanHighlight plan={plan} goal={goal} />
+      <PlanHighlight plan={plan} pace={pace} goal={goal} />
       <div
         role="group"
         aria-label="Simular um aporte no exemplo"

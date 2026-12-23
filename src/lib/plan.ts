@@ -18,6 +18,14 @@ type PlanInput = {
   today: string;
 };
 
+/** Meses completos entre duas datas no formato AAAA-MM-DD. */
+export function fullMonthsBetween(start: string, end: string): number {
+  const [year, month, day] = start.split("-").map(Number);
+  const [endYear, endMonth, endDay] = end.split("-").map(Number);
+  const monthsApart = (endYear - year) * 12 + (endMonth - month);
+  return endDay < day ? monthsApart - 1 : monthsApart;
+}
+
 /** Calcula quanto falta guardar por mês para cumprir o prazo da meta. */
 export function calculatePlan(input: PlanInput): Plan {
   const { targetCents, savedCents, deadline, today } = input;
@@ -26,15 +34,11 @@ export function calculatePlan(input: PlanInput): Plan {
   if (remainingCents <= 0) return { status: "reached" };
   if (deadline < today) return { status: "overdue", remainingCents };
 
-  const [year, month, day] = today.split("-").map(Number);
-  const [endYear, endMonth, endDay] = deadline.split("-").map(Number);
-  const monthsApart = (endYear - year) * 12 + (endMonth - month);
-
-  const fullMonths = endDay < day ? monthsApart - 1 : monthsApart;
+  const fullMonths = fullMonthsBetween(today, deadline);
   if (fullMonths < 1) return { status: "last-month", remainingCents };
 
   // Os dias que sobram contam como mais um mês, pois ainda dá tempo de guardar.
-  const months = endDay === day ? fullMonths : fullMonths + 1;
+  const months = deadline.slice(8) === today.slice(8) ? fullMonths : fullMonths + 1;
 
   // Arredonda para cima: centavos a menos deixariam a meta incompleta no prazo.
   const monthlyCents = Math.ceil(remainingCents / months);
