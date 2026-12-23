@@ -2,13 +2,22 @@
 
 @theme inline {
   --color-background: #ffffff;
+  --color-surface: #f1f6f3;
   --color-foreground: #17231d;
   --color-muted: #55635b;
   --color-line: #d9e2dc;
+  --color-control: #7c8b82;
   --color-brand: #0b7a4b;
+  --color-brand-dark: #086039;
+  --color-danger: #b42318;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
 }
 
 body {
   @apply bg-background font-sans text-foreground;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }

@@ -25,3 +25,5 @@ npm run dev
 ```
 
 Depois, abra [http://localhost:3000](http://localhost:3000).
+
+Para rodar os testes automáticos, use `npm test` (Node.js 22.18 ou mais recente).
