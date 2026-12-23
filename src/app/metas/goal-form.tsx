@@ -1,38 +1,10 @@
 "use client";
 
-import { useState, type ComponentProps, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { Field } from "@/components/field";
 import { today } from "@/lib/dates";
 import { validateGoal, type GoalErrors, type GoalFields } from "@/lib/goal-form";
 import { createGoal } from "@/lib/goals";
-
-type FieldProps = ComponentProps<"input"> & {
-  name: keyof GoalFields;
-  label: string;
-  error?: string;
-};
-
-function Field({ label, error, ...input }: FieldProps) {
-  const id = `goal-${input.name}`;
-  return (
-    <div>
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      <input
-        id={id}
-        className="mt-1 block h-11 w-full rounded-md border border-control bg-white px-3 aria-invalid:border-danger"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        {...input}
-      />
-      {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-danger">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function GoalForm({ onCreated }: { onCreated: (id: string) => void }) {
   const [errors, setErrors] = useState<GoalErrors>({});

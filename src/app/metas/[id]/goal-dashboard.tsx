@@ -1,15 +1,22 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { formatDate, today } from "@/lib/dates";
-import { getGoal, type Goal } from "@/lib/goals";
+import { deleteGoal, getGoal, type Goal } from "@/lib/goals";
 import { formatMoney } from "@/lib/money";
 import { calculatePlan, type Plan } from "@/lib/plan";
 import { useLoad } from "@/lib/use-load";
 import { LoadError } from "../load-error";
+import { TransactionForm } from "./transaction-form";
+import { TransactionHistory } from "./transaction-history";
 
 export function GoalDashboard({ id }: { id: string }) {
-  const { state, retry } = useLoad(useCallback(() => getGoal(id), [id]));
+  const router = useRouter();
+  const { state, retry, refresh } = useLoad(
+    useCallback(() => getGoal(id), [id]),
+  );
 
   if (state.status === "loading") {
     return (
@@ -56,6 +63,29 @@ export function GoalDashboard({ id }: { id: string }) {
         />
         <Figure label="Objetivo" cents={goal.targetCents} />
       </dl>
+      <div className="mt-10 grid items-start gap-10 md:grid-cols-[20rem_1fr]">
+        <TransactionForm
+          goalId={goal.id}
+          savedCents={goal.savedCents}
+          onSaved={refresh}
+        />
+        <TransactionHistory
+          transactions={goal.transactions}
+          onDeleted={refresh}
+        />
+      </div>
+      <div className="mt-12 border-t border-line pt-4">
+        <ConfirmDelete
+          label="Excluir meta"
+          description={`Excluir a meta ${goal.name}`}
+          question="Excluir a meta e todas as movimentações dela?"
+          errorMessage={() => "Não foi possível excluir a meta. Tente de novo."}
+          onConfirm={async () => {
+            await deleteGoal(goal.id);
+            router.replace("/metas");
+          }}
+        />
+      </div>
     </>
   );
 }

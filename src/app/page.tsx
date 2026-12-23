@@ -42,7 +42,7 @@ export default function Home() {
       </ol>
 
       <p className="mt-12 text-sm text-muted">
-        Em construção: os aportes e os gráficos chegam nas próximas versões.
+        Em construção: os gráficos chegam na próxima versão.
       </p>
     </main>
   );
