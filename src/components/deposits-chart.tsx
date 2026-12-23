@@ -11,11 +11,11 @@ import {
 import { addMonths, formatDate, formatMonth, isValidDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { axisTicks, dailyTotals, type DayTotals } from "@/lib/progress";
-import type { Transaction } from "@/lib/transactions";
+import type { TransactionInput } from "@/lib/transaction-form";
 
 type DepositsChartProps = {
   /** Da mais recente para a mais antiga. */
-  transactions: Transaction[];
+  transactions: TransactionInput[];
   today: string;
 };
 

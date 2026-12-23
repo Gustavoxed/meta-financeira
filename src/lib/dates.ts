@@ -47,3 +47,19 @@ export function formatMonth(month: string): string {
 export function formatDate(date: string): string {
   return date.split("-").reverse().join("/");
 }
+
+/**
+ * Data da movimentação com o horário em que foi registrada, no fuso da pessoa.
+ * Se o registro foi feito em outro dia, mostra as duas datas.
+ */
+export function formatRecordedAt(date: string, recordedAt: string): string {
+  const recorded = new Date(recordedAt);
+  const time = recorded.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const recordedDate = today(recorded);
+  return recordedDate === date
+    ? `${formatDate(date)} às ${time}`
+    : `${formatDate(date)}, registrado em ${formatDate(recordedDate)} às ${time}`;
+}

@@ -24,6 +24,7 @@ type GoalRow = {
     type: TransactionType;
     amount: number;
     occurred_on: string;
+    created_at: string;
   }[];
 };
 
@@ -37,6 +38,7 @@ function toGoal(row: GoalRow): Goal {
     type: transaction.type,
     cents: toCents(transaction.amount),
     date: transaction.occurred_on,
+    recordedAt: transaction.created_at,
   }));
   return {
     id: row.id,
@@ -56,7 +58,7 @@ function selectGoals() {
   return getSupabase()
     .from("goals")
     .select(
-      "id, name, target_amount, deadline, transactions(id, type, amount, occurred_on)",
+      "id, name, target_amount, deadline, transactions(id, type, amount, occurred_on, created_at)",
     )
     .order("occurred_on", newestFirst)
     .order("created_at", newestFirst);
